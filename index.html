@@ -55,6 +55,7 @@
 
 <style>
 body { --promo-h: 46px; }
+@media (max-width: 640px) { body { --promo-h: 74px; } section[id] { scroll-margin-top: var(--promo-h, 0px); } }
 /* ================= HERO ================= */
 .hero { min-height: 100svh; display: flex; align-items: stretch; padding-top: calc(84px + var(--promo-h, 0px)); }
 .hero-inner {
@@ -164,6 +165,7 @@ body { --promo-h: 46px; }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: clamp(40px,5vw,68px); }
 .section-head .h-left { max-width: 60ch; }
 .section-head p { margin-top: 1rem; max-width: 50ch; }
+@media (max-width: 640px) { .section-head { flex-wrap: wrap; } }
 .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); }
 .service {
   background: var(--paper-2); padding: clamp(26px,3vw,40px);

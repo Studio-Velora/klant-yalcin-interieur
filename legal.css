@@ -15,7 +15,7 @@
 .doc-content { max-width: 70ch; }
 .doc-content section { padding-block: 22px; border-top: 1px solid var(--line); }
 .doc-content section:first-child { border-top: 0; padding-top: 0; }
-.doc-content h2 { font-size: clamp(1.5rem,2.4vw,2rem); margin-bottom: 14px; }
+.doc-content h2 { font-size: clamp(1.5rem,2.4vw,2rem); margin-bottom: 14px; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; } /* lang woord op een smalle telefoon */
 .doc-content h3 { font-family: var(--body); font-size: 1.02rem; font-weight: 700; color: var(--ink); margin: 18px 0 6px; }
 .doc-content p, .doc-content li { color: var(--ink-soft); }
 .doc-content ul, .doc-content ol { padding-left: 1.2em; margin: 0 0 1em; }

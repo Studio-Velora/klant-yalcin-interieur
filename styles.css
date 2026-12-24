@@ -269,7 +269,8 @@ section { position: relative; }
 .promo-close:hover { opacity: 1; background: rgba(247,241,230,.16); }
 body.promo-closed { --promo-h: 0px; }
 @media (max-width: 640px) {
-  .promo-inner { font-size: .76rem; gap: 8px; padding-inline: 40px 36px; }
+  .btn { white-space: normal; } /* lange knop past anders niet op een telefoon */
+  .promo-inner { flex-wrap: wrap; font-size: .76rem; line-height: 1.35; gap: 2px 8px; padding-inline: 40px 36px; }
   .promo-inner .tick { display: none; }
 }
 .nav-scrolled {
@@ -346,8 +347,8 @@ body.promo-closed { --promo-h: 0px; }
 }
 
 @media (max-width: 940px) {
-  .nav-toggle { display: flex; }
-  .nav-links, .nav-cta .btn-text-hide { display: none; }
+  .nav-toggle { display: flex; position: relative; z-index: 1; } /* boven het open menu, anders kan het niet meer dicht */
+  .nav-cta .btn-text-hide { display: none; }
   .nav-menu {
     position: fixed; inset: 0 0 0 auto;
     width: min(86vw, 380px);
@@ -356,8 +357,9 @@ body.promo-closed { --promo-h: 0px; }
     transform: translateX(100%);
     transition: transform .5s var(--ease);
     display: flex; flex-direction: column;
-    padding: 110px var(--gutter) 40px;
+    padding: calc(110px + var(--promo-h, 0px)) var(--gutter) 40px;
     gap: 8px;
+    overflow-y: auto;
   }
   .nav-menu .nav-links {
     flex-direction: column;
@@ -369,6 +371,7 @@ body.promo-closed { --promo-h: 0px; }
   .nav-menu .nav-cta { margin-top: 24px; width: 100%; }
   .nav-menu .nav-cta .btn { width: 100%; justify-content: center; }
   .nav-open .nav-menu { transform: translateX(0); box-shadow: var(--shadow-lg); }
+  .nav-scrolled.nav-open { backdrop-filter: none; background: var(--paper); } /* anders wordt het menu maar zo hoog als de balk */
   .nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
   .nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
