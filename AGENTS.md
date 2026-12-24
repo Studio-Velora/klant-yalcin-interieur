@@ -12,6 +12,7 @@ Website met webshop en projecten voor Yalcin Tapijt & Woninginrichting.
 - `assets/`, `uploads/`: afbeeldingen (niet doorlezen)
 
 ### Regels
+- De hele map is de website. Zet een nieuw bestand dat niet online mag in `.assetsignore` (Cloudflare) én `.vercelignore` (Vercel).
 - Grotere wijzigingen in een branch met een PR, niet direct op `main`.
 - Geen API-sleutels, wachtwoorden of tokens in de code.
 - Teksten op de site zijn Nederlands.

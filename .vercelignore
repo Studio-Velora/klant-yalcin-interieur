@@ -4,3 +4,6 @@ offerte-yalcin-tapijt.html
 *.pdf
 *.md
 .claude
+# Alleen voor Cloudflare
+wrangler.jsonc
+.assetsignore
