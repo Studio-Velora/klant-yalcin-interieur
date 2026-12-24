@@ -1,0 +1,20 @@
+# Bestanden die Cloudflare niet online mag zetten (blijven wel in git).
+# Nieuw intern bestand? Zet het hier bij.
+.git
+.claude
+.github
+.gitignore
+.vercel
+.vercelignore
+.assetsignore
+.wrangler
+.env*
+.dev.vars*
+.DS_Store
+node_modules
+vercel.json
+wrangler.jsonc
+*.md
+*.pdf
+mail-yalcin-instructies.html
+offerte-yalcin-tapijt.html
