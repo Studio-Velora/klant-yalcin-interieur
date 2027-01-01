@@ -366,18 +366,31 @@ body { --promo-h: 46px; }
   font-size: .78rem; font-weight: 400; opacity: .7;
   padding-left: 10px; border-left: 1px solid rgba(255,255,255,.25);
 }
-.community-grid {
-  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 0 clamp(16px, 3vw, 32px) clamp(24px, 3vw, 40px);
-  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+.community-carousel {
+  overflow: hidden;
+  padding-bottom: clamp(24px, 3vw, 40px);
 }
-.community-grid::-webkit-scrollbar { display: none; }
+.community-track {
+  display: flex; gap: 16px;
+  animation: carousel-scroll 60s linear infinite;
+  width: max-content;
+}
+.community-track:hover { animation-play-state: paused; }
 .community-item {
-  flex: 0 0 min(260px, 70vw); aspect-ratio: 9/16; overflow: hidden;
-  border-radius: 12px; scroll-snap-align: start;
+  flex: 0 0 220px; aspect-ratio: 9/16; overflow: hidden;
+  border-radius: 12px;
 }
 .community-item iframe {
   width: 100%; height: 100%; border: 0; border-radius: 12px;
+  pointer-events: none;
+}
+.community-item:hover iframe { pointer-events: auto; }
+@keyframes carousel-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .community-track { animation: none; overflow-x: auto; }
 }
 
 .cta-banner { text-align: center; }
@@ -819,24 +832,18 @@ body { --promo-h: 46px; }
       </a>
     </div>
   </div>
-  <div class="community-grid">
-    <div class="community-item">
-      <iframe src="https://www.tiktok.com/player/v1/7723283575587474721?music_info=0&description=0&rel=0&autoplay=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe>
-    </div>
-    <div class="community-item">
-      <iframe src="https://www.tiktok.com/player/v1/7721821417116847393?music_info=0&description=0&rel=0&autoplay=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe>
-    </div>
-    <div class="community-item">
-      <iframe src="https://www.tiktok.com/player/v1/7720338694837652775?music_info=0&description=0&rel=0&autoplay=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe>
-    </div>
-    <div class="community-item">
-      <iframe src="https://www.tiktok.com/player/v1/7718083300715187489?music_info=0&description=0&rel=0&autoplay=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe>
-    </div>
-    <div class="community-item">
-      <iframe src="https://www.tiktok.com/player/v1/7717389166329204001?music_info=0&description=0&rel=0&autoplay=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe>
-    </div>
-    <div class="community-item">
-      <iframe src="https://www.tiktok.com/player/v1/7716617141327383841?music_info=0&description=0&rel=0&autoplay=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe>
+  <div class="community-carousel" data-carousel>
+    <div class="community-track">
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7723283575587474721?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7721821417116847393?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7720338694837652775?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7718083300715187489?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7717389166329204001?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7716617141327383841?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7715515238916951329?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7712810465658817825?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7711646621141863713?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
+      <div class="community-item"><iframe src="https://www.tiktok.com/player/v1/7710296269192776993?music_info=0&description=0&rel=0" frameborder="0" allow="fullscreen" loading="lazy"></iframe></div>
     </div>
   </div>
 </section>
@@ -980,6 +987,13 @@ body { --promo-h: 46px; }
         });
       });
     });
+  })();
+  // TikTok carousel: duplicate items for seamless loop
+  (function () {
+    var track = document.querySelector('.community-track');
+    if (!track) return;
+    var items = track.innerHTML;
+    track.innerHTML = items + items;
   })();
 </script>
 </body>
