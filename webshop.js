@@ -930,9 +930,33 @@ function setupSortDropdown() {
 
 /* ---- Init ---- */
 async function init() {
-  if (!document.getElementById('productGrid')) { updateCartUI(); return; }
-  renderSkeletons(9);
   updateCartUI();
+
+  /* Cart */
+  document.getElementById('cartBtn')?.addEventListener('click', openCart);
+  document.getElementById('cartClose')?.addEventListener('click', closeCart);
+  document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
+  document.getElementById('checkoutBtn')?.addEventListener('click', openOfferteForm);
+
+  /* Offerte */
+  document.getElementById('offerteOverlay')?.addEventListener('click', function (e) { if (e.target === e.currentTarget) closeOfferteForm(); });
+  document.getElementById('offerteClose')?.addEventListener('click', closeOfferteForm);
+  document.getElementById('offerteSubmitBtn')?.addEventListener('click', submitOfferte);
+  document.getElementById('offerteForm')?.addEventListener('submit', function (e) { e.preventDefault(); });
+  document.getElementById('offertePdfBtn')?.addEventListener('click', downloadOffertePDF);
+  document.getElementById('offerteNewBtn')?.addEventListener('click', function () { closeOfferteForm(); });
+
+  /* Modal */
+  document.getElementById('modalOverlay')?.addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  document.getElementById('modalClose')?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal(); closeCart(); closeOfferteForm(); }
+  });
+
+  if (!document.getElementById('productGrid')) return;
+  renderSkeletons(9);
 
   try {
     const res = await fetch('products.json?v=12');
@@ -966,29 +990,6 @@ async function init() {
 
   /* Sort */
   setupSortDropdown();
-
-  /* Cart */
-  document.getElementById('cartBtn')?.addEventListener('click', openCart);
-  document.getElementById('cartClose')?.addEventListener('click', closeCart);
-  document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
-  document.getElementById('checkoutBtn')?.addEventListener('click', openOfferteForm);
-
-  /* Offerte */
-  document.getElementById('offerteOverlay')?.addEventListener('click', function (e) { if (e.target === e.currentTarget) closeOfferteForm(); });
-  document.getElementById('offerteClose')?.addEventListener('click', closeOfferteForm);
-  document.getElementById('offerteSubmitBtn')?.addEventListener('click', submitOfferte);
-  document.getElementById('offerteForm')?.addEventListener('submit', function (e) { e.preventDefault(); });
-  document.getElementById('offertePdfBtn')?.addEventListener('click', downloadOffertePDF);
-  document.getElementById('offerteNewBtn')?.addEventListener('click', function () { closeOfferteForm(); });
-
-  /* Modal */
-  document.getElementById('modalOverlay')?.addEventListener('click', e => {
-    if (e.target === e.currentTarget) closeModal();
-  });
-  document.getElementById('modalClose')?.addEventListener('click', closeModal);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeModal(); closeCart(); closeOfferteForm(); }
-  });
 }
 
 document.addEventListener('DOMContentLoaded', init);
