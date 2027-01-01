@@ -330,54 +330,65 @@
     if (planningInfo) {
       detailRows += '<tr><td style="padding:14px 20px;border-bottom:1px solid #ebe7e0;font-size:14px;color:#201f1d;line-height:1.6"><span style="font-weight:600;color:#b5613a">Planning</span><br>' + planningInfo + '</td></tr>';
     }
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#f4f1ec">' +
-      '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d">' +
-      '<div style="background:#201f1d;padding:36px 32px;text-align:center">' +
-        '<h1 style="margin:0;font-size:30px;font-weight:700;color:#ffffff;letter-spacing:1px">Yalcin</h1>' +
-        '<p style="margin:6px 0 0;font-size:11px;color:#a09d98;letter-spacing:2px;text-transform:uppercase">Tapijt &amp; Woninginrichting</p>' +
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+      '<body style="margin:0;padding:0;background:#edebe6;-webkit-text-size-adjust:100%">' +
+      '<div style="max-width:620px;margin:0 auto;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#201f1d">' +
+
+      '<div style="background:#1c1b19;padding:0">' +
+        '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+          '<td style="padding:32px 32px 28px">' +
+            '<h1 style="margin:0;font-size:26px;font-weight:700;color:#ffffff;letter-spacing:0.5px;font-family:Georgia,Times New Roman,serif">Yalcin</h1>' +
+            '<p style="margin:4px 0 0;font-size:10px;color:#8a8682;letter-spacing:3px;text-transform:uppercase;font-weight:500">Tapijt &amp; Woninginrichting</p>' +
+          '</td>' +
+          '<td style="padding:32px 32px 28px;text-align:right;vertical-align:bottom">' +
+            '<p style="margin:0;font-size:11px;color:#8a8682;line-height:1.6">Apeldoornselaan 243<br>2573 LJ \'s-Gravenhage<br>070-390 70 20</p>' +
+          '</td>' +
+        '</tr></table>' +
+        '<div style="background:#b5613a;height:3px"></div>' +
       '</div>' +
-      '<div style="background:#b5613a;padding:3px 0"></div>' +
-      '<div style="background:#ffffff;padding:40px 32px 32px">' +
-        '<table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px"><tr>' +
-          '<td style="width:48px;height:48px;background:#f0ebe4;border-radius:50%;text-align:center;vertical-align:middle">' +
-            '<span style="font-size:24px;line-height:48px;color:#b5613a">&#10003;</span>' +
-          '</td>' +
-          '<td style="padding-left:16px;vertical-align:middle">' +
-            '<h2 style="margin:0;font-size:22px;font-weight:700;color:#201f1d;line-height:1.2">Bedankt, ' + firstName + '</h2>' +
-            '<p style="margin:2px 0 0;font-size:14px;color:#9a9590">Uw offerteaanvraag is ontvangen</p>' +
-          '</td>' +
-        '</tr></table>' +
+
+      '<div style="background:#ffffff;padding:40px 32px 36px">' +
+        '<h2 style="margin:0 0 4px;font-size:24px;font-weight:700;color:#201f1d;font-family:Georgia,Times New Roman,serif">Bedankt, ' + firstName + '</h2>' +
+        '<p style="margin:0 0 28px;font-size:14px;color:#9a9590">Uw offerteaanvraag is ontvangen en wordt verwerkt</p>' +
+
         '<table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:28px"><tr>' +
-          '<td style="background:#f8f6f2;padding:12px 20px;border-radius:8px">' +
-            '<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr>' +
-              '<td style="font-size:13px;color:#6b6560">Datum</td>' +
-            '</tr><tr>' +
-              '<td style="font-size:15px;color:#201f1d;padding-top:2px">' + datum + '</td>' +
-            '</tr></table>' +
+          '<td style="background:#f8f6f2;padding:16px 24px;border-radius:8px;border-left:3px solid #b5613a">' +
+            '<span style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#9a9590;font-weight:600">Datum</span><br>' +
+            '<span style="font-size:14px;color:#201f1d">' + datum + '</span>' +
           '</td>' +
         '</tr></table>' +
-        '<p style="margin:0 0 28px;font-size:15px;color:#6b6560;line-height:1.7">Wij hebben uw aanvraag in goede orde ontvangen en nemen binnen <strong style="color:#201f1d">&eacute;&eacute;n werkdag</strong> contact met u op voor een vrijblijvende offerte op maat.</p>' +
-        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden;margin-bottom:24px">' +
-          '<tr><td style="background:#f8f6f2;padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Uw aanvraag</td></tr>' +
+
+        '<p style="margin:0 0 28px;font-size:15px;color:#4a4844;line-height:1.7">Wij nemen binnen <strong style="color:#201f1d">een werkdag</strong> contact met u op voor een vrijblijvende offerte op maat.</p>' +
+
+        '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:28px">' +
+          '<tr style="background:#1c1b19"><td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;border-radius:8px 8px 0 0">Uw aanvraag</td></tr>' +
           detailRows +
         '</table>' +
-        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden">' +
-          '<tr><td style="background:#f8f6f2;padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Uw gegevens</td></tr>' +
-          '<tr><td style="padding:16px 20px;font-size:14px;color:#201f1d;line-height:2">' +
-            '<strong>Naam:</strong> ' + data.naam + '<br>' +
-            '<strong>E-mail:</strong> ' + data.email + '<br>' +
-            '<strong>Telefoon:</strong> ' + data.telefoon +
-            (data.plaats ? '<br><strong>Plaats:</strong> ' + data.plaats : '') +
+
+        '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f8f6f2;border-radius:8px;overflow:hidden">' +
+          '<tr><td style="padding:16px 24px;font-size:14px;color:#201f1d;line-height:1.8">' +
+            '<strong style="color:#201f1d">' + data.naam + '</strong><br>' +
+            '<span style="color:#6b6560">' + data.email + '</span><br>' +
+            '<span style="color:#6b6560">' + data.telefoon + '</span>' +
+            (data.plaats ? '<br><span style="color:#6b6560">' + data.plaats + '</span>' : '') +
           '</td></tr>' +
         '</table>' +
       '</div>' +
-      '<div style="background:#201f1d;padding:28px 32px;text-align:center">' +
-        '<p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#ffffff">Yalcin Tapijt &amp; Woninginrichting</p>' +
-        '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">Apeldoornselaan 243, 2573 LJ \'s-Gravenhage</p>' +
-        '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">070-390 70 20 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
-        '<p style="margin:0 0 12px;font-size:11px;color:#6b6560">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50 &nbsp;&middot;&nbsp; IBAN NL92ABNA0431399905</p>' +
-        '<p style="margin:0;font-size:11px;color:#6b6560">Deze offerte is vrijblijvend en 30 dagen geldig.</p>' +
+
+      '<div style="background:#1c1b19;padding:0">' +
+        '<div style="background:#b5613a;height:2px"></div>' +
+        '<div style="padding:28px 32px;text-align:center">' +
+          '<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:#ffffff;font-family:Georgia,Times New Roman,serif">Yalcin Tapijt &amp; Woninginrichting</p>' +
+          '<p style="margin:0 0 4px;font-size:12px;color:#8a8682">Apeldoornselaan 243, 2573 LJ \'s-Gravenhage</p>' +
+          '<p style="margin:0 0 16px;font-size:12px;color:#8a8682">070-390 70 20 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+          '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #333;padding-top:16px;text-align:center">' +
+            '<p style="margin:0 0 4px;font-size:11px;color:#5a5856">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50</p>' +
+            '<p style="margin:0 0 12px;font-size:11px;color:#5a5856">IBAN NL92ABNA0431399905</p>' +
+            '<p style="margin:0;font-size:11px;color:#5a5856">Deze offerte is vrijblijvend en 30 dagen geldig.</p>' +
+          '</td></tr></table>' +
+        '</div>' +
       '</div>' +
+
     '</div></body></html>';
   }
 
@@ -391,40 +402,37 @@
         detailRows += '<tr><td style="padding:14px 20px;border-bottom:1px solid #ebe7e0;font-size:14px;line-height:1.6"><strong>' + head + '</strong><br>' + (fields || "&mdash;") + '</td></tr>';
       });
     });
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#f4f1ec">' +
-      '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d">' +
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#edebe6">' +
+      '<div style="max-width:620px;margin:0 auto;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#201f1d">' +
       '<div style="background:#b5613a;padding:24px 32px">' +
-        '<h1 style="margin:0;font-size:20px;color:#fff;font-weight:600">Nieuwe offerteaanvraag</h1>' +
-        '<p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.7)">' + datum + '</p>' +
+        '<h1 style="margin:0;font-size:18px;color:#fff;font-weight:600">Nieuwe offerteaanvraag</h1>' +
+        '<p style="margin:6px 0 0;font-size:13px;color:rgba(255,255,255,0.75)">' + datum + '</p>' +
       '</div>' +
       '<div style="background:#ffffff;padding:28px 32px">' +
-        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden;margin-bottom:20px">' +
-          '<tr><td style="background:#f8f6f2;padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Klantgegevens</td></tr>' +
-          '<tr><td style="padding:16px 20px;font-size:14px;line-height:2">' +
-            '<strong>Naam:</strong> ' + data.naam + '<br>' +
-            '<strong>E-mail:</strong> <a href="mailto:' + data.email + '" style="color:#b5613a">' + data.email + '</a><br>' +
-            '<strong>Telefoon:</strong> <a href="tel:' + data.telefoon + '" style="color:#b5613a">' + data.telefoon + '</a>' +
-            (data.plaats ? '<br><strong>Plaats:</strong> ' + data.plaats : '') +
-          '</td></tr>' +
-        '</table>' +
-        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden;margin-bottom:20px">' +
-          '<tr><td style="background:#f8f6f2;padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Diensten: ' + data.diensten + '</td></tr>' +
+        '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f8f6f2;border-radius:8px;margin-bottom:24px"><tr>' +
+          '<td style="padding:16px 24px;font-size:14px;line-height:1.8">' +
+            '<strong style="font-size:16px">' + data.naam + '</strong><br>' +
+            '<a href="mailto:' + data.email + '" style="color:#b5613a;text-decoration:none">' + data.email + '</a><br>' +
+            '<a href="tel:' + data.telefoon + '" style="color:#b5613a;text-decoration:none">' + data.telefoon + '</a>' +
+            (data.plaats ? '<br>' + data.plaats : '') +
+          '</td>' +
+        '</tr></table>' +
+        '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px">' +
+          '<tr style="background:#1c1b19"><td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;border-radius:8px 8px 0 0">Diensten: ' + data.diensten + '</td></tr>' +
           detailRows +
         '</table>' +
         (data.planning || data.budget || data.opmerking ?
-          '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden">' +
-            '<tr><td style="background:#f8f6f2;padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Planning</td></tr>' +
-            '<tr><td style="padding:16px 20px;font-size:14px;line-height:2">' +
-              (data.planning ? '<strong>Termijn:</strong> ' + data.planning + '<br>' : '') +
-              (data.budget ? '<strong>Budget:</strong> ' + data.budget + '<br>' : '') +
-              (data.opmerking ? '<strong>Opmerking:</strong> ' + data.opmerking : '') +
+          '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f8f6f2;border-radius:8px;overflow:hidden">' +
+            '<tr><td style="padding:16px 24px;font-size:14px;line-height:1.8">' +
+              (data.planning ? '<span style="color:#6b6560;font-size:13px">Termijn:</span> ' + data.planning + '<br>' : '') +
+              (data.budget ? '<span style="color:#6b6560;font-size:13px">Budget:</span> ' + data.budget + '<br>' : '') +
+              (data.opmerking ? '<span style="color:#6b6560;font-size:13px">Opmerking:</span> ' + data.opmerking : '') +
             '</td></tr>' +
           '</table>'
         : '') +
       '</div>' +
-      '<div style="background:#201f1d;padding:20px 32px;text-align:center">' +
-        '<p style="margin:0 0 4px;font-size:11px;color:#6b6560">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; Apeldoornselaan 243 &nbsp;&middot;&nbsp; 070-390 70 20</p>' +
-        '<p style="margin:0;font-size:11px;color:#6b6560">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50</p>' +
+      '<div style="background:#1c1b19;padding:16px 32px;text-align:center">' +
+        '<p style="margin:0;font-size:11px;color:#5a5856">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; KvK 27259012</p>' +
       '</div>' +
     '</div></body></html>';
   }
