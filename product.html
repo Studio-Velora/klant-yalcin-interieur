@@ -341,7 +341,7 @@
           <label for="offOpmerking">Opmerkingen</label>
           <textarea class="off-input off-textarea" id="offOpmerking" name="opmerking" rows="3" placeholder="Bijv. gewenste levertijd, specifieke wensen..."></textarea>
         </div>
-        <div class="h-captcha" data-captcha="true"></div>
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none!important" tabindex="-1" autocomplete="off">
         <p class="off-error" id="offerteError" style="display:none"></p>
         <button type="submit" class="btn-checkout off-submit" id="offerteSubmitBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -353,8 +353,9 @@
     <div id="offerteStep2" style="display:none">
       <div class="off-success">
         <div class="off-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
-        <h2>Bedankt voor uw aanvraag</h2>
+        <h2 id="offSuccessHeading">Bedankt voor uw aanvraag</h2>
         <p>Uw offerte <strong id="offerteNrDisplay"></strong> is succesvol verstuurd. Wij nemen binnen 1 werkdag persoonlijk contact met u op.</p>
+        <p id="offSuccessEmail" style="font-size:.88rem;color:var(--ink-soft);margin-top:4px"></p>
         <div class="off-actions">
           <button class="btn-checkout off-pdf-btn" id="offertePdfBtn" type="button">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
@@ -377,7 +378,6 @@
   </div>
 </div>
 
-<script src="https://web3forms.com/client/script.js" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="main.js"></script>
 <script src="webshop.js?v=15"></script>

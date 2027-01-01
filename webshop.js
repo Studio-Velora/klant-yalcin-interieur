@@ -494,6 +494,11 @@ function showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, su
   step2.style.display = '';
 
   document.getElementById('offerteNrDisplay').textContent = offerteNr;
+  var firstName = (naam || '').split(' ')[0];
+  var heading = document.getElementById('offSuccessHeading');
+  if (heading && firstName) heading.textContent = 'Bedankt voor uw aanvraag, ' + firstName;
+  var emailEl = document.getElementById('offSuccessEmail');
+  if (emailEl && email) emailEl.textContent = 'Een bevestiging is verzonden naar ' + email;
 
   step2._offerteData = { offerteNr: offerteNr, naam: naam, email: email, telefoon: telefoon, opmerking: opmerking, subtotal: subtotal, items: JSON.parse(JSON.stringify(cart)) };
 
