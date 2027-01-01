@@ -419,7 +419,10 @@
 <div class="wrap" style="padding-top:20px">
   <div class="aanvragen-header">
     <h2>Aanvragen</h2>
-    <button class="inbox-link" onclick="loadAanvragen()">&#8635; Vernieuwen</button>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-danger" id="deleteAllAanvr" style="display:none">Alles verwijderen</button>
+      <button class="inbox-link" onclick="loadAanvragen()">&#8635; Vernieuwen</button>
+    </div>
   </div>
 
   <div class="aanvr-filters" id="aanvrFilters">
@@ -1045,6 +1048,7 @@ function renderAanvragen() {
 
   const counts = { alle: aanvragenData.length, nieuw: 0, in_behandeling: 0, afgehandeld: 0 };
   aanvragenData.forEach(a => { if (counts[a.status] !== undefined) counts[a.status]++; });
+  document.getElementById('deleteAllAanvr').style.display = aanvragenData.length > 0 ? '' : 'none';
   document.getElementById('countAlle').textContent = counts.alle;
   document.getElementById('countNieuw').textContent = counts.nieuw;
   document.getElementById('countBehandeling').textContent = counts.in_behandeling;
@@ -1116,6 +1120,7 @@ function showAanvraag(id) {
     + '<option value="in_behandeling"' + (a.status === 'in_behandeling' ? ' selected' : '') + '>In behandeling</option>'
     + '<option value="afgehandeld"' + (a.status === 'afgehandeld' ? ' selected' : '') + '>Afgehandeld</option>'
     + '</select>'
+    + '<button onclick="deleteAanvraag(\'' + a.id + '\')" class="btn btn-danger" style="font-size:0.78rem;padding:4px 12px">Verwijderen</button>'
     + '<button onclick="document.getElementById(\'aanvrDetail\').style.display=\'none\'" style="padding:4px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);cursor:pointer;font-family:var(--font);font-size:0.8rem">&times; Sluiten</button>'
     + '</div></div>'
     + '<dl class="aanvr-detail-grid">'
@@ -1145,6 +1150,38 @@ async function updateStatus(id, status) {
     }
   } catch (e) { /* silent */ }
 }
+
+async function deleteAanvraag(id) {
+  if (!confirm('Weet je zeker dat je deze aanvraag wilt verwijderen?')) return;
+  try {
+    const r = await fetch('/api/aanvraag-delete', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id })
+    });
+    if (!r.ok) throw new Error();
+    aanvragenData = aanvragenData.filter(a => a.id !== id);
+    document.getElementById('aanvrDetail').style.display = 'none';
+    renderAanvragen();
+  } catch (e) { alert('Verwijderen mislukt.'); }
+}
+
+async function deleteAllAanvragen() {
+  if (!confirm('Alle aanvragen verwijderen? Dit kan niet ongedaan worden.')) return;
+  try {
+    const r = await fetch('/api/aanvraag-delete', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ all: true })
+    });
+    if (!r.ok) throw new Error();
+    aanvragenData = [];
+    document.getElementById('aanvrDetail').style.display = 'none';
+    renderAanvragen();
+  } catch (e) { alert('Verwijderen mislukt.'); }
+}
+
+document.getElementById('deleteAllAanvr').addEventListener('click', deleteAllAanvragen);
 
 document.getElementById('aanvrFilters').addEventListener('click', function(e) {
   const btn = e.target.closest('.aanvr-filter');
