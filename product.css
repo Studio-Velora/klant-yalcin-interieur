@@ -189,7 +189,7 @@ body.promo-closed .prod-panel { top: 100px; }
 .btn-add-cart {
   flex: 1; background: var(--clay); color: var(--cream);
   border: none; border-radius: var(--radius-pill);
-  font-family: var(--display); font-size: 1.1rem; font-weight: 500;
+  font-family: var(--body); font-size: 1.05rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: .6em;
   padding: .9em 1.4em; transition: background .3s var(--ease);
   cursor: pointer;

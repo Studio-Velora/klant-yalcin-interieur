@@ -550,7 +550,9 @@ function submitOfferte(e) {
   }).join('\n');
 
   var btn = document.getElementById('offerteSubmitBtn');
+  if (btn.disabled) return;
   btn.disabled = true;
+  var btnOriginal = btn.innerHTML;
   btn.textContent = 'Versturen...';
 
   var datum = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -617,7 +619,7 @@ function submitOfferte(e) {
   .then(function (j) { if (!j.success) throw new Error('niet verstuurd'); showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal); })
   .catch(function () {
     btn.disabled = false;
-    btn.textContent = 'Offerte versturen';
+    btn.innerHTML = btnOriginal;
     if (errEl) { errEl.textContent = 'Versturen is niet gelukt. Probeer het later opnieuw of bel ons op 070 390 7020.'; errEl.style.display = ''; }
   });
 }

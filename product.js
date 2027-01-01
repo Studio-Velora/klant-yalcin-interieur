@@ -713,8 +713,7 @@ function renderProduct(product, allProducts) {
       else input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   } else if (quoteOnly) {
-    /* Geen prijs bekend: offerte-aanvraag */
-    doAdd = function () { location.href = 'offerte.html'; };
+    doAdd = function () { addToCart(product); openOfferteForm(); };
     document.querySelector('.sticky-bar-qty')?.style.setProperty('display', 'none');
     const stickyBtn = document.getElementById('stickyAddBtn');
     if (stickyBtn) {
@@ -739,6 +738,15 @@ function renderProduct(product, allProducts) {
   }
 
   document.getElementById('addToCartBtn')?.addEventListener('click', doAdd);
+
+  var ctaBtn = document.getElementById('ctaOfferteBtn');
+  if (ctaBtn) {
+    ctaBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      addToCart(product);
+      openOfferteForm();
+    });
+  }
 
   /* Sticky bar */
   document.getElementById('stickyTitle').textContent = product.title;

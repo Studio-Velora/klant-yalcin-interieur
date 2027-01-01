@@ -193,19 +193,18 @@ function buildPdf(data) {
 
     doc.setDrawColor(...ink);
     doc.setLineWidth(0.5);
-    doc.line(sumLabelX - 20, y, rx, y);
+    doc.line(lm, y, rx, y);
     doc.setLineWidth(0.2);
     y += 8;
 
     doc.setFillColor(...clay);
-    const totBoxW = rx - sumLabelX + 26;
-    doc.roundedRect(sumLabelX - 20, y - 5, totBoxW, 14, 2, 2, 'F');
+    doc.roundedRect(lm, y - 5, cw, 14, 2, 2, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     doc.setTextColor(255, 255, 255);
-    doc.text('Totaal incl. BTW', sumLabelX, y + 3, { align: 'right' });
+    doc.text('Totaal incl. BTW', lm + 10, y + 3);
     doc.setFontSize(13);
-    doc.text('\u20AC ' + fmt(subtotalIncl), sumValX, y + 3, { align: 'right' });
+    doc.text('\u20AC ' + fmt(subtotalIncl), rx - 6, y + 3, { align: 'right' });
     y += 20;
   }
 
