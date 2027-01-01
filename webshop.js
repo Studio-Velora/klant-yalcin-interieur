@@ -378,6 +378,8 @@ function closeCart() {
 }
 
 /* ---- Offerte systeem ---- */
+var offerteSubmitting = false;
+
 function generateOfferteNr() {
   var d = new Date();
   var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
@@ -422,6 +424,7 @@ function openOfferteForm() {
 }
 
 function closeOfferteForm() {
+  if (offerteSubmitting) return;
   var overlay = document.getElementById('offerteOverlay');
   if (overlay) overlay.classList.remove('open');
   document.body.style.overflow = '';
@@ -550,7 +553,8 @@ function submitOfferte(e) {
   }).join('\n');
 
   var btn = document.getElementById('offerteSubmitBtn');
-  if (btn.disabled) return;
+  if (btn.disabled || offerteSubmitting) return;
+  offerteSubmitting = true;
   btn.disabled = true;
   var btnOriginal = btn.innerHTML;
   btn.textContent = 'Versturen...';
@@ -625,6 +629,7 @@ function submitOfferte(e) {
   })
   .catch(function (err) {
     console.error('Offerte submit error:', err);
+    offerteSubmitting = false;
     btn.disabled = false;
     btn.innerHTML = btnOriginal;
     if (errEl) { errEl.textContent = 'Versturen is niet gelukt. Probeer het later opnieuw of bel ons op 070 390 7020.'; errEl.style.display = ''; }
@@ -632,6 +637,7 @@ function submitOfferte(e) {
 }
 
 function showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal) {
+  offerteSubmitting = false;
   document.getElementById('offerteStep1').style.display = 'none';
   var step2 = document.getElementById('offerteStep2');
   step2.style.display = '';
@@ -971,7 +977,6 @@ async function init() {
   document.getElementById('offerteOverlay')?.addEventListener('click', function (e) { if (e.target === e.currentTarget) closeOfferteForm(); });
   document.getElementById('offerteClose')?.addEventListener('click', closeOfferteForm);
   document.getElementById('offerteForm')?.addEventListener('submit', submitOfferte);
-  document.getElementById('offerteSubmitBtn')?.addEventListener('click', submitOfferte);
   document.getElementById('offertePdfBtn')?.addEventListener('click', downloadOffertePDF);
   document.getElementById('offerteNewBtn')?.addEventListener('click', function () { closeOfferteForm(); });
 
