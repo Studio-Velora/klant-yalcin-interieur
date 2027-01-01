@@ -566,9 +566,9 @@ function downloadOffertePDF() {
   doc.setTextColor(120);
   doc.text('Yalcin Tapijt & Woninginrichting', lm, y);
   y += 5;
-  doc.text('Hoefkade 381, 2526 CP Den Haag', lm, y);
+  doc.text('Apeldoornselaan 243, 2573 LJ Den Haag', lm, y);
   y += 5;
-  doc.text('070 390 7020  |  yalcintapijt@gmail.com', lm, y);
+  doc.text('070 390 7020  |  info@yalcininterieur.nl', lm, y);
   y += 12;
 
   doc.setDrawColor(200);
