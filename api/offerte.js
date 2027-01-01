@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import { createClient } from '@supabase/supabase-js';
 
 const BEDRIJF = {
   naam: 'Yalcin Tapijt & Woninginrichting',
@@ -328,6 +329,27 @@ export default async function handler(req, res) {
           attachments
         })
       });
+    }
+
+    // Opslaan in Supabase
+    const sbUrl = process.env.SUPABASE_URL;
+    const sbKey = process.env.SUPABASE_ANON_KEY;
+    if (sbUrl && sbKey) {
+      try {
+        const supabase = createClient(sbUrl, sbKey);
+        await supabase.from('aanvragen').insert({
+          offerte_nr: data.offerteNr || null,
+          type: data.producten ? 'webshop' : 'wizard',
+          naam: data.naam,
+          email: data.email,
+          telefoon: data.telefoon || null,
+          plaats: data.plaats || null,
+          producten: data.producten || null,
+          diensten: data.diensten || null,
+          opmerking: data.opmerking || null,
+          totaal: data.totaal || null
+        });
+      } catch (_) { /* database save failed, email already sent */ }
     }
 
     return res.status(200).json({ success: true });

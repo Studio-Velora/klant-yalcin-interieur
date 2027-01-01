@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Studio-Velora/klant-yalcin-interieur#readme",
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "jspdf": "^4.2.1"
   }
 }
