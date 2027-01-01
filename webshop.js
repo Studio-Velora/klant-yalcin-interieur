@@ -523,7 +523,7 @@ function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, s
 }
 
 function submitOfferte(e) {
-  if (e) e.preventDefault();
+  if (e) { e.preventDefault(); e.stopPropagation(); }
 
   var naam = (document.getElementById('offNaam').value || '').trim();
   var email = (document.getElementById('offEmail').value || '').trim();
@@ -615,9 +615,16 @@ function submitOfferte(e) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   })
-  .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-  .then(function (j) { if (!j.success) throw new Error('niet verstuurd'); showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal); })
-  .catch(function () {
+  .then(function (r) {
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  })
+  .then(function (j) {
+    if (!j.success) throw new Error('niet verstuurd');
+    showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal);
+  })
+  .catch(function (err) {
+    console.error('Offerte submit error:', err);
     btn.disabled = false;
     btn.innerHTML = btnOriginal;
     if (errEl) { errEl.textContent = 'Versturen is niet gelukt. Probeer het later opnieuw of bel ons op 070 390 7020.'; errEl.style.display = ''; }
