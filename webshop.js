@@ -264,12 +264,14 @@ function animateAddToCart() {
 }
 
 function addToCart(product) {
-  if (!product.variantId || !(product.price > 0)) return;
-  const existing = cart.find(i => i.variantId === product.variantId);
+  if (!(product.price > 0)) return;
+  const key = product.slug || product.variantId || product.title;
+  const existing = cart.find(i => i.key === key);
   if (existing) {
     existing.qty += 1;
   } else {
     cart.push({
+      key:       key,
       variantId: product.variantId,
       title:     product.title,
       coll:      product.collectionLabel,
@@ -284,17 +286,17 @@ function addToCart(product) {
   showToast(`${product.title} toegevoegd`);
 }
 
-function removeFromCart(variantId) {
-  cart = cart.filter(i => String(i.variantId) !== String(variantId));
+function removeFromCart(cartKey) {
+  cart = cart.filter(i => String(i.key || i.variantId) !== String(cartKey));
   saveCart();
   updateCartUI();
 }
 
-function changeQty(variantId, delta) {
-  const item = cart.find(i => String(i.variantId) === String(variantId));
+function changeQty(cartKey, delta) {
+  const item = cart.find(i => String(i.key || i.variantId) === String(cartKey));
   if (!item) return;
   item.qty = Math.max(0, item.qty + delta);
-  if (item.qty === 0) cart = cart.filter(i => String(i.variantId) !== String(variantId));
+  if (item.qty === 0) cart = cart.filter(i => String(i.key || i.variantId) !== String(cartKey));
   saveCart();
   updateCartUI();
 }
@@ -328,8 +330,10 @@ function updateCartUI() {
   if (footer) footer.style.display = '';
   const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-  itemsEl.innerHTML = cart.map(item => `
-    <div class="cart-item" data-vid="${item.variantId}">
+  itemsEl.innerHTML = cart.map(item => {
+    const ck = item.key || item.variantId;
+    return `
+    <div class="cart-item" data-vid="${ck}">
       ${item.image
         ? `<img class="ci-img" src="${item.image}" alt="${item.title}">`
         : `<div class="ci-img" style="background:var(--sand)"></div>`
@@ -338,15 +342,15 @@ function updateCartUI() {
         ${item.coll ? `<div class="ci-coll">${item.coll}</div>` : ''}
         <div class="ci-name">${item.title}</div>
         <div class="ci-qty">
-          <button data-qty-dec="${item.variantId}" aria-label="Min">−</button>
+          <button data-qty-dec="${ck}" aria-label="Min">−</button>
           <span>${item.qty}</span>
-          <button data-qty-inc="${item.variantId}" aria-label="Plus">+</button>
+          <button data-qty-inc="${ck}" aria-label="Plus">+</button>
         </div>
-        <button class="ci-remove" data-remove="${item.variantId}">Verwijderen</button>
+        <button class="ci-remove" data-remove="${ck}">Verwijderen</button>
       </div>
       <div class="ci-price">${formatPrice(item.price * item.qty)}</div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 
   itemsEl.querySelectorAll('[data-qty-dec]').forEach(btn =>
     btn.addEventListener('click', () => changeQty(btn.dataset.qtyDec, -1)));
