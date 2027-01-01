@@ -456,6 +456,7 @@ function renderProduct(product, allProducts) {
            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
            Voeg toe aan winkelwagen
          </button>
+         <p class="m2calc-hint" id="m2Hint" style="text-align:center;font-size:.82rem;color:var(--ink-soft);margin-top:6px">Vul hierboven uw oppervlakte in</p>
        </div>`;
   } else if (quoteOnly) {
     buyHtml = `<button class="btn-add-cart btn-quote-config" id="addToCartBtn">
@@ -688,7 +689,9 @@ function renderProduct(product, allProducts) {
     let packs = 0;
     function recalc() {
       const m2 = parseFloat(input.value) || 0;
-      if (m2 <= 0) { result.hidden = true; addBtn.disabled = true; packs = 0; return; }
+      var hint = document.getElementById('m2Hint');
+      if (m2 <= 0) { result.hidden = true; addBtn.disabled = true; packs = 0; if (hint) hint.hidden = false; return; }
+      if (hint) hint.hidden = true;
       const eff = lossChk.checked ? m2 * (1 + lossPct / 100) : m2;
       packs = Math.ceil(eff / m2pp);
       const covered = (packs * m2pp).toFixed(2).replace('.', ',');
