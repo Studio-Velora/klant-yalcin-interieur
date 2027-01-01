@@ -896,11 +896,7 @@ async function initProduct() {
   document.getElementById('cartBtn')?.addEventListener('click', openCart);
   document.getElementById('cartClose')?.addEventListener('click', closeCart);
   document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
-  document.getElementById('checkoutBtn')?.addEventListener('click', () => {
-    if (cart.length === 0) return;
-    const items = cart.map(i => `${i.variantId}:${i.qty}`).join(',');
-    window.location.href = `https://${STORE}/cart/${items}`;
-  });
+  document.getElementById('checkoutBtn')?.addEventListener('click', openOfferteForm);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
 
   updateCartUI();
