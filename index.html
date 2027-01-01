@@ -196,27 +196,27 @@ body { --promo-h: 46px; }
 .service .s-link .arr { transition: transform .4s var(--ease); }
 .service:hover .s-link .arr { transform: translateX(5px); }
 .service.feature { grid-column: span 1; }
-.service-cta { background: var(--ink); color: var(--cream); justify-content: center; grid-column: span 2; }
-.service-cta:hover { background: #161310; }
-.service-cta h3 { color: var(--cream); font-size: 2rem; }
-.service-cta p { color: rgba(247,241,230,.75); }
+.service-cta { background: var(--paper-2); color: var(--ink); justify-content: center; grid-column: span 2; border: 1px solid var(--line); }
+.service-cta:hover { background: var(--sand); }
+.service-cta h3 { color: var(--ink); font-size: 2rem; }
+.service-cta p { color: var(--ink-soft); }
 @media (max-width: 920px) { .services { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 580px) { .services { grid-template-columns: 1fr; } .service { min-height: 0; } .service-cta { grid-column: span 1; } }
 
 /* ================= WAAROM (dark, storytelling) ================= */
-.why { background: var(--ink); color: var(--cream); overflow: hidden; }
-.why h2 { color: var(--cream); }
+.why { background: var(--paper-2); color: var(--ink); overflow: hidden; }
+.why h2 { color: var(--ink); }
 .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px,6vw,90px); align-items: center; }
 .why-media { position: relative; height: clamp(420px, 52vw, 640px); }
 .why-media .ph { position: absolute; border-radius: var(--radius); }
 .why-media .ph.a { inset: 0 30% 35% 0; }
 .why-media .ph.b { inset: 45% 0 0 32%; }
 .why-list { list-style: none; padding: 0; margin: 0; }
-.why-item { border-top: 1px solid rgba(247,241,230,.16); padding: 1.5rem 0; display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: baseline; }
-.why-item:last-child { border-bottom: 1px solid rgba(247,241,230,.16); }
-.why-item .wn { font-family: var(--display); font-size: 1.2rem; color: var(--clay-soft); }
-.why-item h4 { color: var(--cream); font-family: var(--display); font-size: 1.5rem; font-weight: 500; margin-bottom: .4rem; }
-.why-item p { color: rgba(247,241,230,.72); font-size: .95rem; margin: 0; max-width: 44ch; }
+.why-item { border-top: 1px solid var(--line); padding: 1.5rem 0; display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: baseline; }
+.why-item:last-child { border-bottom: 1px solid var(--line); }
+.why-item .wn { font-family: var(--display); font-size: 1.2rem; color: var(--clay); }
+.why-item h4 { color: var(--ink); font-family: var(--display); font-size: 1.5rem; font-weight: 500; margin-bottom: .4rem; }
+.why-item p { color: var(--ink-soft); font-size: .95rem; margin: 0; max-width: 44ch; }
 @media (max-width: 860px) {
   .why-grid { grid-template-columns: 1fr; }
   .why-media { height: 360px; order: 2; }
@@ -310,18 +310,18 @@ body { --promo-h: 46px; }
 @media (max-width: 820px) { .process-grid { grid-template-columns: 1fr; } }
 
 /* ================= CONTACT ================= */
-.contact { background: var(--ink); color: var(--cream); }
-.contact h2 { color: var(--cream); }
+.contact { background: var(--paper-2); color: var(--ink); }
+.contact h2 { color: var(--ink); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(36px,5vw,72px); align-items: stretch; }
-.contact-info p { color: rgba(247,241,230,.75); }
+.contact-info p { color: var(--ink-soft); }
 .contact-rows { list-style: none; padding: 0; margin: 2.4rem 0 0; }
-.contact-row { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 1.1rem 0; border-top: 1px solid rgba(247,241,230,.16); align-items: baseline; }
-.contact-row:last-child { border-bottom: 1px solid rgba(247,241,230,.16); }
-.contact-row .k { font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(247,241,230,.5); }
-.contact-row .v { font-size: 1.05rem; color: var(--cream); }
-.contact-row .v a:hover { color: var(--clay-soft); }
+.contact-row { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 1.1rem 0; border-top: 1px solid var(--line); align-items: baseline; }
+.contact-row:last-child { border-bottom: 1px solid var(--line); }
+.contact-row .k { font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+.contact-row .v { font-size: 1.05rem; color: var(--ink); }
+.contact-row .v a:hover { color: var(--clay); }
 .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2.4rem; }
-.contact-map { border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(247,241,230,.16); min-height: 420px; }
+.contact-map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 420px; }
 .contact-map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(.4) sepia(.12); }
 @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } .contact-map { min-height: 320px; } }
 
@@ -331,17 +331,17 @@ body { --promo-h: 46px; }
 .community-header { padding: clamp(40px,5vw,64px) 0 clamp(24px,3vw,36px); }
 .community-follow {
   display: inline-flex; align-items: center; gap: 10px;
-  background: var(--ink); color: var(--cream);
+  background: var(--clay); color: var(--cream);
   padding: 10px 20px; border-radius: var(--radius-pill);
   font-weight: 600; font-size: .9rem;
   transition: background .3s var(--ease);
   text-decoration: none;
 }
-.community-follow:hover { background: #161310; }
+.community-follow:hover { background: var(--clay-deep); }
 .community-follow svg { flex-shrink: 0; }
 .community-stat {
-  font-size: .78rem; font-weight: 400; opacity: .7;
-  padding-left: 10px; border-left: 1px solid rgba(255,255,255,.25);
+  font-size: .78rem; font-weight: 400; opacity: .85;
+  padding-left: 10px; border-left: 1px solid rgba(255,255,255,.4);
 }
 .community-carousel {
   overflow: hidden;
@@ -626,7 +626,7 @@ body { --promo-h: 46px; }
     <div class="why-grid">
       <div data-reveal>
         <h2 class="section-title">Waarom klanten voor ons kiezen</h2>
-        <p class="lead" style="color:rgba(247,241,230,.78);margin-top:1.4rem;max-width:42ch">Geen tussenpersonen, geen verrassingen. Wij doen wat we beloven en blijven tot het laatste detail klopt.</p>
+        <p class="lead" style="color:var(--ink-soft);margin-top:1.4rem;max-width:42ch">Geen tussenpersonen, geen verrassingen. Wij doen wat we beloven en blijven tot het laatste detail klopt.</p>
         <div class="why-media" style="margin-top:40px">
           <div class="ph on-dark a" data-parallax="0.05" data-src="assets/photo/Firefly-3.jpg" data-label="sfeer — tapijt en materiaalkeuze showroom"></div>
           <div class="ph on-dark b" data-parallax="0.09" data-src="assets/photo/Firefly.jpg" data-label="sfeer — traprenovatie vakmanschap"></div>
@@ -743,17 +743,17 @@ body { --promo-h: 46px; }
     <div class="contact-grid">
       <div class="contact-info" data-reveal>
         <h2 class="section-title">Kom langs of vraag advies aan</h2>
-        <p class="lead" style="color:rgba(247,241,230,.8);margin-top:1.4rem">Loop binnen in onze winkel aan de Apeldoornselaan, bel ons of stuur een bericht via WhatsApp. We helpen u graag verder.</p>
+        <p class="lead" style="color:var(--ink-soft);margin-top:1.4rem">Loop binnen in onze winkel aan de Apeldoornselaan, bel ons of stuur een bericht via WhatsApp. We helpen u graag verder.</p>
         <ul class="contact-rows">
           <li class="contact-row"><span class="k">Adres</span><span class="v">Apeldoornselaan 243<br>2573 LJ Den Haag</span></li>
-          <li class="contact-row"><span class="k">Telefoon</span><span class="v"><a href="tel:+31703907020" style="display:inline-flex;align-items:center;gap:6px"><svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke:var(--cream)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 070 390 7020</a></span></li>
+          <li class="contact-row"><span class="k">Telefoon</span><span class="v"><a href="tel:+31703907020" style="display:inline-flex;align-items:center;gap:6px"><svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke:currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 070 390 7020</a></span></li>
           <li class="contact-row"><span class="k">WhatsApp</span><span class="v"><a href="https://wa.me/31648705127" target="_blank" rel="noopener">Stuur een bericht</a></span></li>
           <li class="contact-row"><span class="k">E-mail</span><span class="v"><a href="mailto:info@yalcininterieur.nl">info@yalcininterieur.nl</a></span></li>
           <li class="contact-row"><span class="k">Openingstijden</span><span class="v">Ma–za · 09:00–18:00</span></li>
         </ul>
         <div class="contact-actions">
-          <a href="offerte.html" class="btn btn-cream">Offerte aanvragen <span class="arr">→</span></a>
-          <a href="tel:+31703907020" class="btn btn-ghost" style="color:var(--cream);border-color:rgba(247,241,230,.4)"><svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Bel direct</a>
+          <a href="offerte.html" class="btn btn-primary">Offerte aanvragen <span class="arr">→</span></a>
+          <a href="tel:+31703907020" class="btn btn-ghost"><svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Bel direct</a>
         </div>
       </div>
       <div class="contact-map" data-reveal data-reveal-d="1">
