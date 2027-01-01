@@ -976,7 +976,8 @@ async function init() {
   /* Offerte */
   document.getElementById('offerteOverlay')?.addEventListener('click', function (e) { if (e.target === e.currentTarget) closeOfferteForm(); });
   document.getElementById('offerteClose')?.addEventListener('click', closeOfferteForm);
-  document.getElementById('offerteForm')?.addEventListener('submit', submitOfferte);
+  document.getElementById('offerteSubmitBtn')?.addEventListener('click', submitOfferte);
+  document.getElementById('offerteForm')?.addEventListener('submit', function (e) { e.preventDefault(); });
   document.getElementById('offertePdfBtn')?.addEventListener('click', downloadOffertePDF);
   document.getElementById('offerteNewBtn')?.addEventListener('click', function () { closeOfferteForm(); });
 
