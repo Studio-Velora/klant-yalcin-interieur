@@ -25,11 +25,12 @@
 <body class="grain">
 
 <!-- ===================== PROMO BAR ===================== -->
-<div class="promo" data-promo role="region" aria-label="Aanbieding">
+<div class="promo" data-promo role="region" aria-label="Vertrouwensgaranties">
   <div class="promo-inner">
-    <span class="tick">Tijdelijke actie</span>
-    <span>Bij elke <strong>laminaat- of PVC-vloer</strong> nu <strong>gratis plinten naar keuze</strong></span>
-    <a href="offerte.html">Offerte aanvragen &rarr;</a>
+    <span class="promo-msg active"><strong>100% tevredenheidsgarantie</strong> op al onze diensten</span>
+    <span class="promo-msg"><strong>Gratis inmeten</strong> op locatie in Den Haag en omstreken</span>
+    <span class="promo-msg"><strong>20+ jaar vakmanschap</strong> in vloeren, trappen en gordijnen</span>
+    <span class="promo-msg"><strong>Eigen montageteam</strong> met garantie op elke klus</span>
   </div>
   <button class="promo-close" data-promo-close aria-label="Sluiten">&times;</button>
 </div>
@@ -37,16 +38,15 @@
 <!-- ===================== NAV ===================== -->
 <header class="nav" data-nav>
   <div class="nav-inner">
-    <a href="index.html" class="brand">Yalcin<span class="brand-tag">Den Haag</span></a>
+    <a href="index.html" class="brand" aria-label="Yalcin Woninginrichting">Yalcin<span class="brand-tag">Den Haag</span></a>
     <button class="nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav class="nav-menu" data-nav-menu aria-label="Hoofdmenu">
       <ul class="nav-links">
-        <li><a href="webshop.html" style="color:var(--clay)">Webshop</a></li>
+        <li><a href="webshop.html" class="nav-webshop">Webshop</a></li>
         <li><a href="index.html#over">Over ons</a></li>
         <li><a href="index.html#diensten">Diensten</a></li>
-        <li><a href="index.html#projecten">Projecten</a></li>
         <li><a href="index.html#werkwijze">Werkwijze</a></li>
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
@@ -209,8 +209,8 @@
   <div class="wrap-wide">
     <div class="footer-grid">
       <div class="footer-intro">
-        <a href="index.html" class="brand" style="font-size:1.7rem">Yalcin<span class="brand-tag">Den Haag</span></a>
-        <p style="margin-top:1.2rem">Tapijt & woninginrichting met oog voor detail. Vloeren, traprenovaties, gordijnen en complete interieurs — vakkundig uitgevoerd.</p>
+        <a href="index.html" class="brand" style="font-size:1.9rem">Yalcin<span class="brand-tag">Den Haag</span></a>
+        <p style="margin-top:1.2rem">Woninginrichting met oog voor detail. Vloeren, traprenovaties, gordijnen en complete interieurs, vakkundig uitgevoerd.</p>
       </div>
       <div>
         <h4>Diensten</h4>
@@ -243,7 +243,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="yr"></span> Yalcin Tapijt & Woninginrichting · Den Haag · KvK 27259012 · btw NL002303149B50</span>
-      <span class="footer-legal"><a href="privacy.html">Privacyverklaring</a> · <a href="voorwaarden.html">Algemene voorwaarden</a></span>
+      <span class="footer-legal"><a href="privacy.html">Privacyverklaring</a> · <a href="voorwaarden.html">Algemene voorwaarden</a> · <a href="disclaimer.html">Disclaimer</a></span>
     </div>
   </div>
 </footer>
@@ -393,6 +393,17 @@
       document.body.classList.add('promo-closed');
       try { localStorage.setItem('yalcin_promo_closed','1'); } catch(e){}
     });
+  })();
+  // Promo bar rotating trust messages
+  (function () {
+    var msgs = document.querySelectorAll('.promo-msg');
+    if (msgs.length < 2) return;
+    var current = 0;
+    setInterval(function () {
+      msgs[current].classList.remove('active');
+      current = (current + 1) % msgs.length;
+      msgs[current].classList.add('active');
+    }, 4000);
   })();
 </script>
 </body>

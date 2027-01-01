@@ -274,10 +274,18 @@ section { position: relative; }
 .promo-inner {
   display: flex; align-items: center; gap: 14px; justify-content: center;
   font-size: .84rem; letter-spacing: .01em; padding-inline: 48px 40px; text-align: center;
+  position: relative; min-height: 1.2em;
 }
 .promo-inner strong { font-weight: 700; }
 .promo-inner .tick { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .promo-inner a { text-decoration: underline; text-underline-offset: 2px; font-weight: 600; white-space: nowrap; }
+.promo-msg { opacity: 0; position: absolute; left: 0; right: 0; text-align: center; transition: opacity .6s var(--ease); pointer-events: none; }
+.promo-msg.active { opacity: 1; position: relative; pointer-events: auto; }
+.phone-icon { width: 16px; height: 16px; vertical-align: -2px; margin-right: 4px; flex-shrink: 0; }
+.nav-links .nav-webshop { background: var(--clay); color: var(--cream) !important; padding: 7px 18px; border-radius: var(--radius-pill); font-weight: 600; transition: background .3s var(--ease); }
+.nav-links .nav-webshop::after { display: none; }
+.nav-links .nav-webshop:hover { background: var(--clay-deep); color: var(--cream); }
+@media (max-width: 940px) { .nav-links .nav-webshop { background: var(--clay); display: inline-flex; padding: 12px 24px; border-radius: var(--radius-pill); } }
 .promo-close {
   position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
   background: none; border: 0; color: var(--cream); font-size: 1.1rem; line-height: 1;
@@ -309,7 +317,7 @@ body.promo-closed { --promo-h: 0px; }
   align-items: baseline;
   gap: .55rem;
   font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: 1.9rem;
   font-weight: 600;
   letter-spacing: -.01em;
   color: var(--ink);
