@@ -373,8 +373,10 @@
       '</div>' +
       '<div style="background:#201f1d;padding:28px 32px;text-align:center">' +
         '<p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#ffffff">Yalcin Tapijt &amp; Woninginrichting</p>' +
-        '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">Apeldoornselaan 243, 2573 LJ Den Haag</p>' +
-        '<p style="margin:0;font-size:12px;color:#a09d98">070 390 7020 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+        '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">Apeldoornselaan 243, 2573 LJ \'s-Gravenhage</p>' +
+        '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">070-390 70 20 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+        '<p style="margin:0 0 12px;font-size:11px;color:#6b6560">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50 &nbsp;&middot;&nbsp; IBAN NL92ABNA0431399905</p>' +
+        '<p style="margin:0;font-size:11px;color:#6b6560">Deze offerte is vrijblijvend en 30 dagen geldig.</p>' +
       '</div>' +
     '</div></body></html>';
   }
@@ -421,7 +423,8 @@
         : '') +
       '</div>' +
       '<div style="background:#201f1d;padding:20px 32px;text-align:center">' +
-        '<p style="margin:0;font-size:11px;color:#6b6560">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; Apeldoornselaan 243 &nbsp;&middot;&nbsp; 070 390 7020</p>' +
+        '<p style="margin:0 0 4px;font-size:11px;color:#6b6560">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; Apeldoornselaan 243 &nbsp;&middot;&nbsp; 070-390 70 20</p>' +
+        '<p style="margin:0;font-size:11px;color:#6b6560">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50</p>' +
       '</div>' +
     '</div></body></html>';
   }

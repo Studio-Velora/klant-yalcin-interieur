@@ -477,10 +477,11 @@ function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, s
           '<td style="padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right">Prijs</td>' +
         '</tr>' +
         productRows +
-        '<tr style="background:#f8f6f2">' +
-          '<td colspan="2" style="padding:16px 20px;font-size:16px;font-weight:700;text-align:right;color:#201f1d">Totaal (incl. btw)</td>' +
-          '<td style="padding:16px 20px;font-size:18px;font-weight:700;text-align:right;color:#b5613a">' + formatPrice(subtotal) + '</td>' +
-        '</tr>' +
+      '</table>' +
+      '<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px">' +
+        '<tr><td style="padding:8px 20px;font-size:13px;color:#6b6560;text-align:right">Subtotaal excl. BTW</td><td style="padding:8px 20px;font-size:13px;color:#201f1d;text-align:right;width:100px">' + formatPrice(subtotal / 1.21) + '</td></tr>' +
+        '<tr><td style="padding:4px 20px;font-size:13px;color:#6b6560;text-align:right">BTW 21%</td><td style="padding:4px 20px;font-size:13px;color:#201f1d;text-align:right">' + formatPrice(subtotal - subtotal / 1.21) + '</td></tr>' +
+        '<tr><td style="padding:12px 20px;font-size:16px;font-weight:700;color:#201f1d;text-align:right;border-top:2px solid #201f1d">Totaal incl. BTW</td><td style="padding:12px 20px;font-size:18px;font-weight:700;color:#b5613a;text-align:right;border-top:2px solid #201f1d">' + formatPrice(subtotal) + '</td></tr>' +
       '</table>' +
       (opmerking ? '<div style="padding:14px 20px;background:#f8f6f2;border-radius:8px;border-left:3px solid #b5613a;margin-bottom:24px"><p style="margin:0;font-size:13px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Uw opmerking</p><p style="margin:0;font-size:14px;color:#201f1d;line-height:1.5">' + opmerking + '</p></div>' : '') +
       '<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden">' +
@@ -494,9 +495,10 @@ function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, s
     '</div>' +
     '<div style="background:#201f1d;padding:28px 32px;text-align:center">' +
       '<p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#ffffff">Yalcin Tapijt &amp; Woninginrichting</p>' +
-      '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">Apeldoornselaan 243, 2573 LJ Den Haag</p>' +
-      '<p style="margin:0 0 12px;font-size:12px;color:#a09d98">070 390 7020 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
-      '<p style="margin:0;font-size:11px;color:#6b6560">Deze offerte is vrijblijvend. Prijzen zijn indicatief en inclusief btw.</p>' +
+      '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">Apeldoornselaan 243, 2573 LJ \'s-Gravenhage</p>' +
+      '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">070-390 70 20 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+      '<p style="margin:0 0 12px;font-size:11px;color:#6b6560">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50 &nbsp;&middot;&nbsp; IBAN NL92ABNA0431399905</p>' +
+      '<p style="margin:0;font-size:11px;color:#6b6560">Deze offerte is vrijblijvend en 30 dagen geldig. Alle prijzen zijn inclusief 21% BTW.</p>' +
     '</div>' +
   '</div></body></html>';
 }
@@ -562,7 +564,8 @@ function submitOfferte(e) {
       '</table>' +
     '</div>' +
     '<div style="background:#201f1d;padding:20px 32px;text-align:center">' +
-      '<p style="margin:0;font-size:11px;color:#6b6560">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; Apeldoornselaan 243 &nbsp;&middot;&nbsp; 070 390 7020</p>' +
+      '<p style="margin:0 0 4px;font-size:11px;color:#6b6560">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; Apeldoornselaan 243 &nbsp;&middot;&nbsp; 070-390 70 20</p>' +
+      '<p style="margin:0;font-size:11px;color:#6b6560">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50</p>' +
     '</div>' +
   '</div></body></html>';
 
@@ -574,7 +577,7 @@ function submitOfferte(e) {
     offerteNr: offerteNr,
     opmerking: opmerking || '',
     producten: cart.map(function (item) {
-      return { title: item.title, qty: item.qty, prijs: formatPrice(item.price * item.qty) };
+      return { title: item.title, qty: item.qty, prijsPerStuk: item.price, prijsTotaal: item.price * item.qty };
     }),
     totaal: formatPrice(subtotal),
     notificationHtml: notifHtml,
