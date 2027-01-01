@@ -448,17 +448,16 @@ function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, s
     '<body style="margin:0;padding:0;background:#edebe6;-webkit-text-size-adjust:100%">' +
     '<div style="max-width:620px;margin:0 auto;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#201f1d">' +
 
-    '<div style="background:#1c1b19;padding:0">' +
+    '<div style="background:#ffffff;padding:0;border-bottom:2px solid #b5613a">' +
       '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
         '<td style="padding:32px 32px 28px">' +
-          '<h1 style="margin:0;font-size:26px;font-weight:700;color:#ffffff;letter-spacing:0.5px;font-family:Georgia,Times New Roman,serif">Yalcin</h1>' +
-          '<p style="margin:4px 0 0;font-size:10px;color:#8a8682;letter-spacing:3px;text-transform:uppercase;font-weight:500">Tapijt &amp; Woninginrichting</p>' +
+          '<h1 style="margin:0;font-size:24px;font-weight:700;color:#201f1d;letter-spacing:0.5px;font-family:Georgia,Times New Roman,serif">Yalcin</h1>' +
+          '<p style="margin:4px 0 0;font-size:10px;color:#9a9590;letter-spacing:3px;text-transform:uppercase;font-weight:500">Tapijt &amp; Woninginrichting</p>' +
         '</td>' +
         '<td style="padding:32px 32px 28px;text-align:right;vertical-align:bottom">' +
-          '<p style="margin:0;font-size:11px;color:#8a8682;line-height:1.6">Apeldoornselaan 243<br>2573 LJ \'s-Gravenhage<br>070-390 70 20</p>' +
+          '<p style="margin:0;font-size:11px;color:#9a9590;line-height:1.6">Apeldoornselaan 243<br>2573 LJ \'s-Gravenhage<br>070-390 70 20</p>' +
         '</td>' +
       '</tr></table>' +
-      '<div style="background:#b5613a;height:3px"></div>' +
     '</div>' +
 
     '<div style="background:#ffffff;padding:40px 32px 36px">' +
@@ -477,11 +476,11 @@ function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, s
       '<p style="margin:0 0 28px;font-size:15px;color:#4a4844;line-height:1.7">Wij nemen binnen <strong style="color:#201f1d">een werkdag</strong> contact met u op voor een vrijblijvende offerte op maat. Bij deze e-mail vindt u een PDF met het overzicht van uw aanvraag.</p>' +
 
       '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:8px">' +
-        '<tr style="background:#1c1b19">' +
-          '<td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;border-radius:8px 0 0 0">Omschrijving</td>' +
+        '<tr style="border-bottom:2px solid #b5613a">' +
+          '<td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Omschrijving</td>' +
           '<td style="padding:10px 16px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:center">Aantal</td>' +
           '<td style="padding:10px 16px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right">Prijs/stuk</td>' +
-          '<td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right;border-radius:0 8px 0 0">Totaal</td>' +
+          '<td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right">Totaal</td>' +
         '</tr>' +
         productRows +
       '</table>' +
@@ -507,16 +506,15 @@ function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, s
       '</table>' +
     '</div>' +
 
-    '<div style="background:#1c1b19;padding:0">' +
-      '<div style="background:#b5613a;height:2px"></div>' +
+    '<div style="background:#ffffff;padding:0;border-top:2px solid #b5613a">' +
       '<div style="padding:28px 32px;text-align:center">' +
-        '<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:#ffffff;font-family:Georgia,Times New Roman,serif">Yalcin Tapijt &amp; Woninginrichting</p>' +
-        '<p style="margin:0 0 4px;font-size:12px;color:#8a8682">Apeldoornselaan 243, 2573 LJ \'s-Gravenhage</p>' +
-        '<p style="margin:0 0 16px;font-size:12px;color:#8a8682">070-390 70 20 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
-        '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #333;padding-top:16px;text-align:center">' +
-          '<p style="margin:0 0 4px;font-size:11px;color:#5a5856">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50</p>' +
-          '<p style="margin:0 0 12px;font-size:11px;color:#5a5856">IBAN NL92ABNA0431399905</p>' +
-          '<p style="margin:0;font-size:11px;color:#5a5856">Deze offerte is vrijblijvend en 30 dagen geldig.</p>' +
+        '<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:#201f1d;font-family:Georgia,Times New Roman,serif">Yalcin Tapijt &amp; Woninginrichting</p>' +
+        '<p style="margin:0 0 4px;font-size:12px;color:#9a9590">Apeldoornselaan 243, 2573 LJ \'s-Gravenhage</p>' +
+        '<p style="margin:0 0 16px;font-size:12px;color:#9a9590">070-390 70 20 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+        '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #edeae5;padding-top:16px;text-align:center">' +
+          '<p style="margin:0 0 4px;font-size:11px;color:#9a9590">KvK 27259012 &nbsp;&middot;&nbsp; BTW NL002303149B50</p>' +
+          '<p style="margin:0 0 12px;font-size:11px;color:#9a9590">IBAN NL92ABNA0431399905</p>' +
+          '<p style="margin:0;font-size:11px;color:#9a9590">Deze offerte is vrijblijvend en 30 dagen geldig.</p>' +
         '</td></tr></table>' +
       '</div>' +
     '</div>' +
@@ -579,7 +577,7 @@ function submitOfferte(e) {
         '</td>' +
       '</tr></table>' +
       '<table width="100%" cellpadding="0" cellspacing="0" border="0">' +
-        '<tr style="background:#1c1b19"><td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;border-radius:8px 0 0 0">Product</td><td style="padding:10px 16px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:center">Aantal</td><td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right;border-radius:0 8px 0 0">Prijs</td></tr>' +
+        '<tr style="border-bottom:2px solid #b5613a"><td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Product</td><td style="padding:10px 16px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:center">Aantal</td><td style="padding:10px 24px;font-size:11px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right">Prijs</td></tr>' +
         productRowsNotif +
       '</table>' +
       '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px">' +
@@ -589,8 +587,8 @@ function submitOfferte(e) {
         '<tr><td style="background:#b5613a;padding:12px 24px;font-size:14px;font-weight:700;color:#fff;text-align:right;border-radius:6px 0 0 6px">Totaal incl. BTW</td><td style="background:#b5613a;padding:12px 24px;font-size:16px;font-weight:700;color:#fff;text-align:right;width:100px;border-radius:0 6px 6px 0">' + formatPrice(subtotal) + '</td></tr>' +
       '</table>' +
     '</div>' +
-    '<div style="background:#1c1b19;padding:16px 32px;text-align:center">' +
-      '<p style="margin:0;font-size:11px;color:#5a5856">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; KvK 27259012</p>' +
+    '<div style="background:#ffffff;padding:16px 32px;text-align:center;border-top:1px solid #edeae5">' +
+      '<p style="margin:0;font-size:11px;color:#9a9590">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; KvK 27259012</p>' +
     '</div>' +
   '</div></body></html>';
 

@@ -23,103 +23,98 @@ function buildPdf(data) {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pw = 210, lm = 22, rm = 22, cw = pw - lm - rm;
   const clay = [181, 97, 58];
-  const ink = [28, 27, 25];
-  const grey = [110, 108, 104];
-  const lightBg = [248, 246, 242];
-  const border = [228, 224, 218];
+  const ink = [40, 38, 36];
+  const grey = [130, 128, 124];
+  const border = [215, 210, 204];
   const rx = pw - rm;
-  let y = 0;
+  let y = 18;
 
-  // --- HEADER ---
-  doc.setFillColor(...ink);
-  doc.rect(0, 0, pw, 38, 'F');
-  doc.setFillColor(...clay);
-  doc.rect(0, 38, pw, 2.5, 'F');
-
-  doc.setFont('times', 'bold');
-  doc.setFontSize(24);
-  doc.setTextColor(255, 255, 255);
-  doc.text('Yalcin', lm, 18);
+  // --- HEADER (wit, geen donker vlak) ---
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(...ink);
+  doc.text('Yalcin', lm, y);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7);
-  doc.setTextColor(138, 134, 130);
-  doc.text('TAPIJT & WONINGINRICHTING', lm, 24);
-
   doc.setFontSize(7.5);
-  doc.setTextColor(180, 178, 174);
-  doc.text(BEDRIJF.adres + ', ' + BEDRIJF.postcode + ' ' + BEDRIJF.plaats, rx, 13, { align: 'right' });
-  doc.text('Tel: ' + BEDRIJF.tel + '  |  ' + BEDRIJF.email, rx, 19, { align: 'right' });
-  doc.text('KvK: ' + BEDRIJF.kvk + '  |  BTW: ' + BEDRIJF.btw, rx, 25, { align: 'right' });
-  doc.text('IBAN: ' + BEDRIJF.iban, rx, 31, { align: 'right' });
+  doc.setTextColor(...grey);
+  doc.text('TAPIJT & WONINGINRICHTING', lm, y + 6);
 
-  y = 52;
+  doc.setFontSize(8);
+  doc.setTextColor(...grey);
+  doc.text(BEDRIJF.adres + ', ' + BEDRIJF.postcode + ' ' + BEDRIJF.plaats, rx, y - 5, { align: 'right' });
+  doc.text('Tel: ' + BEDRIJF.tel + '  |  ' + BEDRIJF.email, rx, y + 1, { align: 'right' });
+  doc.text('KvK: ' + BEDRIJF.kvk + '  |  BTW: ' + BEDRIJF.btw, rx, y + 7, { align: 'right' });
+  doc.text('IBAN: ' + BEDRIJF.iban, rx, y + 13, { align: 'right' });
 
-  // --- OFFERTE TITEL ---
-  doc.setFont('times', 'bold');
-  doc.setFontSize(24);
+  // Dunne lijn onder header
+  y += 20;
+  doc.setDrawColor(...clay);
+  doc.setLineWidth(0.8);
+  doc.line(lm, y, rx, y);
+  doc.setLineWidth(0.2);
+  y += 14;
+
+  // --- OFFERTE TITEL + META ---
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
   doc.setTextColor(...clay);
   doc.text('Offerte', lm, y);
 
-  // --- META rechts, netjes uitgelijnd ---
   const datum = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
   const geldig = new Date(Date.now() + 30 * 86400000).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  const labelX = rx - 58;
-  const valX = rx;
-  let my = y - 10;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
+  // Meta rechts: labels rechts uitgelijnd bij vaste positie, waarden rechts bij rx
+  const mLabelEnd = rx - 55;
+  let my = y - 8;
 
   if (data.offerteNr) {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
     doc.setTextColor(...grey);
-    doc.text('Offertenr:', labelX, my, { align: 'right' });
+    doc.text('Offertenr:', mLabelEnd, my, { align: 'right' });
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
     doc.setTextColor(...ink);
-    doc.text(data.offerteNr, valX, my, { align: 'right' });
+    doc.text(data.offerteNr, rx, my, { align: 'right' });
     my += 6;
   }
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(...grey);
-  doc.text('Datum:', labelX, my, { align: 'right' });
+  doc.text('Datum:', mLabelEnd, my, { align: 'right' });
   doc.setTextColor(...ink);
-  doc.text(datum, valX, my, { align: 'right' });
+  doc.text(datum, rx, my, { align: 'right' });
   my += 6;
 
   doc.setTextColor(...grey);
-  doc.text('Geldig tot:', labelX, my, { align: 'right' });
+  doc.text('Geldig tot:', mLabelEnd, my, { align: 'right' });
   doc.setTextColor(...ink);
-  doc.text(geldig, valX, my, { align: 'right' });
+  doc.text(geldig, rx, my, { align: 'right' });
 
   y += 16;
 
   // --- KLANTGEGEVENS ---
-  doc.setDrawColor(...clay);
-  doc.setLineWidth(0.6);
-  doc.line(lm, y, lm, y + (data.plaats ? 26 : 20));
+  doc.setDrawColor(...border);
+  doc.setLineWidth(0.3);
+  doc.rect(lm, y, cw * 0.55, data.plaats ? 28 : 22);
   doc.setLineWidth(0.2);
-
-  doc.setFillColor(...lightBg);
-  doc.rect(lm + 1, y, cw * 0.55, data.plaats ? 28 : 22, 'F');
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7);
   doc.setTextColor(...clay);
-  doc.text('AAN', lm + 8, y + 6);
+  doc.text('AAN', lm + 6, y + 6);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(...ink);
-  doc.text(data.naam || '', lm + 8, y + 13);
+  doc.text(data.naam || '', lm + 6, y + 13);
 
   doc.setFontSize(9);
   doc.setTextColor(...grey);
   const contactLine = [data.email, data.telefoon].filter(Boolean).join('  |  ');
-  if (contactLine) doc.text(contactLine, lm + 8, y + 19);
-  if (data.plaats) doc.text(data.plaats, lm + 8, y + 25);
+  if (contactLine) doc.text(contactLine, lm + 6, y + 19);
+  if (data.plaats) doc.text(data.plaats, lm + 6, y + 25);
 
   y += (data.plaats ? 36 : 30);
 
@@ -134,44 +129,40 @@ function buildPdf(data) {
       totaal: lm + colW.desc + colW.qty + colW.unit + colW.btw
     };
 
-    doc.setFillColor(...ink);
-    doc.rect(lm, y, cw, 8, 'F');
+    // Tabel-header: lichtgrijs, geen donker vlak
+    doc.setDrawColor(...border);
+    doc.line(lm, y, rx, y);
+    y += 7;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.5);
+    doc.setFontSize(7);
     doc.setTextColor(...clay);
-    doc.text('OMSCHRIJVING', colX.desc + 6, y + 5.5);
-    doc.text('AANTAL', colX.qty + 4, y + 5.5);
-    doc.text('PRIJS/STUK', colX.unit + 4, y + 5.5);
-    doc.text('BTW', colX.btw + 4, y + 5.5);
-    doc.setTextColor(255, 255, 255);
-    doc.text('TOTAAL', colX.totaal + colW.totaal - 6, y + 5.5, { align: 'right' });
-    y += 12;
+    doc.text('OMSCHRIJVING', colX.desc + 4, y);
+    doc.text('AANTAL', colX.qty + 2, y);
+    doc.text('PRIJS/STUK', colX.unit + 2, y);
+    doc.text('BTW', colX.btw + 2, y);
+    doc.text('TOTAAL', colX.totaal + colW.totaal - 4, y, { align: 'right' });
+    y += 3;
+    doc.line(lm, y, rx, y);
+    y += 7;
 
     let subtotalIncl = 0;
-    let rowEven = false;
     data.producten.forEach(p => {
       if (y > 252) { doc.addPage(); y = 20; }
       const totaal = (p.prijsTotaal != null) ? p.prijsTotaal : 0;
       const perStuk = (p.prijsPerStuk != null) ? p.prijsPerStuk : 0;
       subtotalIncl += totaal;
 
-      if (rowEven) {
-        doc.setFillColor(252, 251, 249);
-        doc.rect(lm, y - 4, cw, 10, 'F');
-      }
-      rowEven = !rowEven;
-
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(...ink);
-      doc.text(String(p.title || '').substring(0, 38), colX.desc + 6, y);
+      doc.text(String(p.title || '').substring(0, 38), colX.desc + 4, y);
       doc.setTextColor(...grey);
-      doc.text(String(p.qty || ''), colX.qty + 4, y);
-      doc.text('\u20AC ' + fmt(perStuk), colX.unit + 4, y);
-      doc.text('21%', colX.btw + 4, y);
+      doc.text(String(p.qty || ''), colX.qty + 2, y);
+      doc.text('\u20AC ' + fmt(perStuk), colX.unit + 2, y);
+      doc.text('21%', colX.btw + 2, y);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(...ink);
-      doc.text('\u20AC ' + fmt(totaal), colX.totaal + colW.totaal - 6, y, { align: 'right' });
+      doc.text('\u20AC ' + fmt(totaal), colX.totaal + colW.totaal - 4, y, { align: 'right' });
 
       doc.setDrawColor(...border);
       y += 4;
@@ -179,14 +170,12 @@ function buildPdf(data) {
       y += 7;
     });
 
-    // BTW berekening
     const exclBtw = subtotalIncl / (1 + BEDRIJF.btwPercentage / 100);
     const btwBedrag = subtotalIncl - exclBtw;
 
-    y += 6;
-
-    const sumLabelX = rx - 50;
-    const sumValX = rx - 6;
+    y += 4;
+    const sumLabelX = rx - 52;
+    const sumValX = rx - 4;
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
@@ -200,15 +189,17 @@ function buildPdf(data) {
     doc.text('BTW 21%', sumLabelX, y, { align: 'right' });
     doc.setTextColor(...ink);
     doc.text('\u20AC ' + fmt(btwBedrag), sumValX, y, { align: 'right' });
-    y += 5;
+    y += 4;
 
-    doc.setDrawColor(...border);
-    doc.line(sumLabelX - 30, y, rx, y);
+    doc.setDrawColor(...ink);
+    doc.setLineWidth(0.5);
+    doc.line(sumLabelX - 20, y, rx, y);
+    doc.setLineWidth(0.2);
     y += 8;
 
-    const totBoxW = rx - sumLabelX + 36;
     doc.setFillColor(...clay);
-    doc.roundedRect(sumLabelX - 30, y - 5, totBoxW, 14, 2, 2, 'F');
+    const totBoxW = rx - sumLabelX + 26;
+    doc.roundedRect(sumLabelX - 20, y - 5, totBoxW, 14, 2, 2, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     doc.setTextColor(255, 255, 255);
@@ -220,18 +211,19 @@ function buildPdf(data) {
 
   // --- DIENSTEN ---
   if (data.diensten) {
-    doc.setFillColor(...lightBg);
-    doc.rect(lm, y, cw, 8, 'F');
+    doc.setDrawColor(...border);
+    doc.line(lm, y, rx, y);
+    y += 7;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.5);
+    doc.setFontSize(7);
     doc.setTextColor(...clay);
-    doc.text('AANGEVRAAGDE DIENSTEN', lm + 6, y + 5.5);
-    y += 13;
+    doc.text('AANGEVRAAGDE DIENSTEN', lm + 4, y);
+    y += 7;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
     doc.setTextColor(...ink);
-    const lines = doc.splitTextToSize(data.diensten, cw - 14);
-    doc.text(lines, lm + 7, y);
+    const lines = doc.splitTextToSize(data.diensten, cw - 8);
+    doc.text(lines, lm + 4, y);
     y += lines.length * 5 + 6;
   }
 
@@ -239,30 +231,31 @@ function buildPdf(data) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(...grey);
-    const detailLines = doc.splitTextToSize(data.details, cw - 14);
-    doc.text(detailLines, lm + 7, y);
+    const detailLines = doc.splitTextToSize(data.details, cw - 8);
+    doc.text(detailLines, lm + 4, y);
     y += detailLines.length * 4.5 + 8;
   }
 
   if (data.opmerking) {
-    doc.setFillColor(...lightBg);
-    doc.rect(lm, y, cw, 8, 'F');
+    doc.setDrawColor(...border);
+    doc.line(lm, y, rx, y);
+    y += 7;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.5);
+    doc.setFontSize(7);
     doc.setTextColor(...clay);
-    doc.text('OPMERKING', lm + 6, y + 5.5);
-    y += 12;
+    doc.text('OPMERKING', lm + 4, y);
+    y += 6;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
     doc.setTextColor(...ink);
-    const opmLines = doc.splitTextToSize(data.opmerking, cw - 14);
-    doc.text(opmLines, lm + 7, y);
+    const opmLines = doc.splitTextToSize(data.opmerking, cw - 8);
+    doc.text(opmLines, lm + 4, y);
     y += opmLines.length * 4.5 + 8;
   }
 
   // --- VOORWAARDEN ---
   const voorwY = Math.max(y + 10, 232);
-  if (voorwY < 260) {
+  if (voorwY < 258) {
     doc.setDrawColor(...border);
     doc.line(lm, voorwY, rx, voorwY);
     doc.setFont('helvetica', 'normal');
@@ -273,19 +266,19 @@ function buildPdf(data) {
     doc.text('Op al onze leveringen en diensten zijn onze algemene voorwaarden van toepassing.', lm, voorwY + 16);
   }
 
-  // --- FOOTER ---
+  // --- FOOTER (subtiele lijn + tekst, geen donker vlak) ---
   const pages = doc.getNumberOfPages();
   for (let i = 1; i <= pages; i++) {
     doc.setPage(i);
-    doc.setFillColor(...ink);
-    doc.rect(0, 282, pw, 15, 'F');
-    doc.setFillColor(...clay);
-    doc.rect(0, 281, pw, 1.5, 'F');
+    doc.setDrawColor(...clay);
+    doc.setLineWidth(0.5);
+    doc.line(lm, 280, rx, 280);
+    doc.setLineWidth(0.2);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6.5);
-    doc.setTextColor(148, 145, 140);
-    doc.text(BEDRIJF.naam + '  |  ' + BEDRIJF.adres + ', ' + BEDRIJF.postcode + ' ' + BEDRIJF.plaats + '  |  ' + BEDRIJF.tel + '  |  ' + BEDRIJF.email, pw / 2, 287, { align: 'center' });
-    doc.text('KvK: ' + BEDRIJF.kvk + '  |  BTW: ' + BEDRIJF.btw + '  |  IBAN: ' + BEDRIJF.iban, pw / 2, 292, { align: 'center' });
+    doc.setFontSize(7);
+    doc.setTextColor(...grey);
+    doc.text(BEDRIJF.naam + '  |  ' + BEDRIJF.adres + ', ' + BEDRIJF.postcode + ' ' + BEDRIJF.plaats + '  |  ' + BEDRIJF.tel + '  |  ' + BEDRIJF.email, pw / 2, 285, { align: 'center' });
+    doc.text('KvK: ' + BEDRIJF.kvk + '  |  BTW: ' + BEDRIJF.btw + '  |  IBAN: ' + BEDRIJF.iban, pw / 2, 290, { align: 'center' });
   }
 
   return Buffer.from(doc.output('arraybuffer'));
