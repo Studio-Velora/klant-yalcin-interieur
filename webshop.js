@@ -427,6 +427,43 @@ function closeOfferteForm() {
   document.body.style.overflow = '';
 }
 
+function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, subtotal) {
+  var firstName = (naam || '').split(' ')[0] || 'klant';
+  var productRows = cart.map(function (item) {
+    return '<tr>' +
+      '<td style="padding:10px 16px;border-bottom:1px solid #ebe7e0;font-size:14px">' +
+        '<strong>' + item.title + '</strong>' +
+        (item.coll ? '<br><span style="color:#6b6560;font-size:13px">' + item.coll + '</span>' : '') +
+      '</td>' +
+      '<td style="padding:10px 12px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:center">' + item.qty + '</td>' +
+      '<td style="padding:10px 16px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:right">' + formatPrice(item.price * item.qty) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d;background:#ffffff">' +
+    '<div style="background:#201f1d;padding:32px 24px;text-align:center">' +
+      '<h1 style="margin:0;font-size:28px;font-weight:700;color:#ffffff;letter-spacing:0.5px">Yalcin</h1>' +
+      '<p style="margin:4px 0 0;font-size:12px;color:#a09d98;letter-spacing:1px;text-transform:uppercase">Tapijt &amp; Woninginrichting</p>' +
+    '</div>' +
+    '<div style="padding:32px 24px">' +
+      '<h2 style="margin:0 0 8px;font-size:22px;color:#201f1d">Bedankt voor uw aanvraag, ' + firstName + '</h2>' +
+      '<p style="margin:0 0 4px;font-size:14px;color:#6b6560">Offertenummer: <strong style="color:#201f1d">' + offerteNr + '</strong></p>' +
+      '<p style="margin:0 0 24px;font-size:15px;color:#6b6560;line-height:1.6">Wij hebben uw offerteaanvraag in goede orde ontvangen. Hieronder vindt u een overzicht. Wij nemen binnen &eacute;&eacute;n werkdag contact met u op.</p>' +
+      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden">' +
+        '<tr style="background:#f8f6f2"><td style="padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Product</td><td style="padding:10px 12px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px;text-align:center">Aantal</td><td style="padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px;text-align:right">Prijs</td></tr>' +
+        productRows +
+        '<tr><td colspan="2" style="padding:12px 16px;font-size:15px;font-weight:700;text-align:right">Totaal (incl. btw)</td><td style="padding:12px 16px;font-size:15px;font-weight:700;text-align:right;color:#b5613a">' + formatPrice(subtotal) + '</td></tr>' +
+      '</table>' +
+      (opmerking ? '<p style="margin:16px 0 0;padding:12px 16px;background:#f8f6f2;border-radius:8px;font-size:14px;color:#201f1d"><strong>Uw opmerking:</strong> ' + opmerking + '</p>' : '') +
+    '</div>' +
+    '<div style="background:#f8f6f2;padding:24px;text-align:center;border-top:1px solid #ebe7e0">' +
+      '<p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#201f1d">Yalcin Tapijt &amp; Woninginrichting</p>' +
+      '<p style="margin:0 0 4px;font-size:13px;color:#6b6560">Apeldoornselaan 243, 2573 LJ Den Haag</p>' +
+      '<p style="margin:0;font-size:13px;color:#6b6560">070 390 7020 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+    '</div>' +
+  '</div>';
+}
+
 function submitOfferte(e) {
   if (e) e.preventDefault();
 
@@ -459,20 +496,23 @@ function submitOfferte(e) {
   btn.textContent = 'Versturen...';
 
   var body = {
-    subject: 'Nieuwe offerte aanvraag ' + offerteNr,
-    replyto: email,
-    botcheck: '',
+    access_key: WEB3FORMS_KEY,
+    _subject: 'Nieuwe offerte aanvraag ' + offerteNr,
+    _template: 'box',
+    _captcha: 'false',
+    _replyto: email,
+    from_name: 'Yalcin Webshop',
+    _autoresponse: buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, subtotal),
+    _autoresponse_subject: 'Uw offerte ' + offerteNr + ' bij Yalcin Woninginrichting',
+    _autoresponse_from: 'Yalcin Woninginrichting',
     'Offerte nummer': offerteNr,
-    'Naam': naam,
+    Naam: naam,
     'E-mail': email,
-    'Telefoon': telefoon,
-    'Opmerking': opmerking || '—',
-    'Producten': details,
+    Telefoon: telefoon,
+    Opmerking: opmerking || '—',
+    Producten: details,
     'Totaal (incl. btw)': formatPrice(subtotal)
   };
-
-  body.access_key = WEB3FORMS_KEY;
-  body.from_name = 'Yalcin Webshop';
 
   fetch('https://api.web3forms.com/submit', {
     method: 'POST',

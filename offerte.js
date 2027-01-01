@@ -314,6 +314,94 @@
     };
   }
 
+  function buildAutoresponse(data) {
+    var firstName = (data.naam || "").split(" ")[0] || "klant";
+    var detailRows = "";
+    collectServices().forEach(function (s) {
+      s.items.forEach(function (item, i) {
+        var head = s.label + (s.items.length > 1 ? " &mdash; " + s.itemLabel + " " + (i + 1) : "");
+        var fields = item.map(function (f) { return "<strong>" + f.label + ":</strong> " + f.value; }).join(" &nbsp;&middot;&nbsp; ");
+        detailRows += '<tr><td style="padding:10px 16px;border-bottom:1px solid #ebe7e0;font-size:14px;color:#201f1d"><strong style="color:#b5613a">' + head + '</strong><br>' + (fields || "&mdash;") + '</td></tr>';
+      });
+    });
+    var planningInfo = "";
+    if (data.planning) planningInfo += "<strong>Termijn:</strong> " + data.planning + "<br>";
+    if (data.budget) planningInfo += "<strong>Budget:</strong> " + data.budget + "<br>";
+    if (data.opmerking) planningInfo += "<strong>Opmerking:</strong> " + data.opmerking;
+    if (planningInfo) {
+      detailRows += '<tr><td style="padding:10px 16px;border-bottom:1px solid #ebe7e0;font-size:14px;color:#201f1d"><strong style="color:#b5613a">Planning</strong><br>' + planningInfo + '</td></tr>';
+    }
+    return '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d;background:#ffffff">' +
+      '<div style="background:#201f1d;padding:32px 24px;text-align:center">' +
+        '<h1 style="margin:0;font-size:28px;font-weight:700;color:#ffffff;letter-spacing:0.5px">Yalcin</h1>' +
+        '<p style="margin:4px 0 0;font-size:12px;color:#a09d98;letter-spacing:1px;text-transform:uppercase">Tapijt &amp; Woninginrichting</p>' +
+      '</div>' +
+      '<div style="padding:32px 24px">' +
+        '<h2 style="margin:0 0 8px;font-size:22px;color:#201f1d">Bedankt voor uw aanvraag, ' + firstName + '</h2>' +
+        '<p style="margin:0 0 24px;font-size:15px;color:#6b6560;line-height:1.6">Wij hebben uw offerteaanvraag in goede orde ontvangen. Hieronder vindt u een overzicht van uw aanvraag. Wij nemen binnen &eacute;&eacute;n werkdag contact met u op.</p>' +
+        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden">' +
+          '<tr><td style="background:#f8f6f2;padding:12px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Uw aanvraag</td></tr>' +
+          detailRows +
+        '</table>' +
+        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden;margin-top:16px">' +
+          '<tr><td style="background:#f8f6f2;padding:12px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Uw gegevens</td></tr>' +
+          '<tr><td style="padding:12px 16px;font-size:14px;color:#201f1d;line-height:1.8">' +
+            '<strong>Naam:</strong> ' + data.naam + '<br>' +
+            '<strong>E-mail:</strong> ' + data.email + '<br>' +
+            '<strong>Telefoon:</strong> ' + data.telefoon +
+            (data.plaats ? '<br><strong>Plaats:</strong> ' + data.plaats : '') +
+          '</td></tr>' +
+        '</table>' +
+      '</div>' +
+      '<div style="background:#f8f6f2;padding:24px;text-align:center;border-top:1px solid #ebe7e0">' +
+        '<p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#201f1d">Yalcin Tapijt &amp; Woninginrichting</p>' +
+        '<p style="margin:0 0 4px;font-size:13px;color:#6b6560">Apeldoornselaan 243, 2573 LJ Den Haag</p>' +
+        '<p style="margin:0;font-size:13px;color:#6b6560">070 390 7020 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function buildNotificationHtml(data) {
+    var detailRows = "";
+    collectServices().forEach(function (s) {
+      s.items.forEach(function (item, i) {
+        var head = s.label + (s.items.length > 1 ? " &mdash; " + s.itemLabel + " " + (i + 1) : "");
+        var fields = item.map(function (f) { return "<strong>" + f.label + ":</strong> " + f.value; }).join("<br>");
+        detailRows += '<tr><td style="padding:10px 16px;border-bottom:1px solid #ebe7e0;font-size:14px"><strong>' + head + '</strong><br>' + (fields || "&mdash;") + '</td></tr>';
+      });
+    });
+    return '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d">' +
+      '<div style="background:#b5613a;padding:20px 24px">' +
+        '<h1 style="margin:0;font-size:20px;color:#fff">Nieuwe offerteaanvraag</h1>' +
+      '</div>' +
+      '<div style="padding:24px">' +
+        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden;margin-bottom:16px">' +
+          '<tr><td style="background:#f8f6f2;padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Klantgegevens</td></tr>' +
+          '<tr><td style="padding:12px 16px;font-size:14px;line-height:1.8">' +
+            '<strong>Naam:</strong> ' + data.naam + '<br>' +
+            '<strong>E-mail:</strong> <a href="mailto:' + data.email + '">' + data.email + '</a><br>' +
+            '<strong>Telefoon:</strong> <a href="tel:' + data.telefoon + '">' + data.telefoon + '</a>' +
+            (data.plaats ? '<br><strong>Plaats:</strong> ' + data.plaats : '') +
+          '</td></tr>' +
+        '</table>' +
+        '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden;margin-bottom:16px">' +
+          '<tr><td style="background:#f8f6f2;padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Diensten: ' + data.diensten + '</td></tr>' +
+          detailRows +
+        '</table>' +
+        (data.planning || data.budget || data.opmerking ?
+          '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden">' +
+            '<tr><td style="background:#f8f6f2;padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Planning</td></tr>' +
+            '<tr><td style="padding:12px 16px;font-size:14px;line-height:1.8">' +
+              (data.planning ? '<strong>Termijn:</strong> ' + data.planning + '<br>' : '') +
+              (data.budget ? '<strong>Budget:</strong> ' + data.budget + '<br>' : '') +
+              (data.opmerking ? '<strong>Opmerking:</strong> ' + data.opmerking : '') +
+            '</td></tr>' +
+          '</table>'
+        : '') +
+      '</div>' +
+    '</div>';
+  }
+
   function submit() {
     if (!validateStep(3)) { showStep(3); return; }
     var btn = $("#q-submit"); btn.disabled = true; btn.textContent = "Versturen…";
@@ -330,10 +418,15 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     var body = {
+      access_key: WEB3FORMS_KEY,
       _subject: data.subject,
-      _template: "table",
+      _template: "box",
       _captcha: "false",
       _replyto: data.email,
+      from_name: "Yalcin Offerte",
+      _autoresponse: buildAutoresponse(data),
+      _autoresponse_subject: "Uw offerteaanvraag bij Yalcin Woninginrichting",
+      _autoresponse_from: "Yalcin Woninginrichting",
       Diensten: data.diensten,
       Details: data.details,
       Planning: data.planning,
@@ -344,8 +437,6 @@
       Telefoon: data.telefoon,
       Plaats: data.plaats
     };
-    body.access_key = WEB3FORMS_KEY;
-    body.from_name = "Yalcin Offerte";
     fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body)
     }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
