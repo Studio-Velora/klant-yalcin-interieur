@@ -429,39 +429,76 @@ function closeOfferteForm() {
 
 function buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, subtotal) {
   var firstName = (naam || '').split(' ')[0] || 'klant';
+  var datum = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
   var productRows = cart.map(function (item) {
     return '<tr>' +
-      '<td style="padding:10px 16px;border-bottom:1px solid #ebe7e0;font-size:14px">' +
-        '<strong>' + item.title + '</strong>' +
-        (item.coll ? '<br><span style="color:#6b6560;font-size:13px">' + item.coll + '</span>' : '') +
+      '<td style="padding:14px 20px;border-bottom:1px solid #ebe7e0;font-size:14px;line-height:1.5">' +
+        '<span style="font-weight:600;color:#201f1d">' + item.title + '</span>' +
+        (item.coll ? '<br><span style="color:#9a9590;font-size:12px">' + item.coll + '</span>' : '') +
       '</td>' +
-      '<td style="padding:10px 12px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:center">' + item.qty + '</td>' +
-      '<td style="padding:10px 16px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:right">' + formatPrice(item.price * item.qty) + '</td>' +
+      '<td style="padding:14px 12px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:center;color:#6b6560">' + item.qty + 'x</td>' +
+      '<td style="padding:14px 20px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:right;font-weight:600">' + formatPrice(item.price * item.qty) + '</td>' +
     '</tr>';
   }).join('');
 
-  return '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d;background:#ffffff">' +
-    '<div style="background:#201f1d;padding:32px 24px;text-align:center">' +
-      '<h1 style="margin:0;font-size:28px;font-weight:700;color:#ffffff;letter-spacing:0.5px">Yalcin</h1>' +
-      '<p style="margin:4px 0 0;font-size:12px;color:#a09d98;letter-spacing:1px;text-transform:uppercase">Tapijt &amp; Woninginrichting</p>' +
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#f4f1ec">' +
+    '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d">' +
+    '<div style="background:#201f1d;padding:36px 32px;text-align:center">' +
+      '<h1 style="margin:0;font-size:30px;font-weight:700;color:#ffffff;letter-spacing:1px">Yalcin</h1>' +
+      '<p style="margin:6px 0 0;font-size:11px;color:#a09d98;letter-spacing:2px;text-transform:uppercase">Tapijt &amp; Woninginrichting</p>' +
     '</div>' +
-    '<div style="padding:32px 24px">' +
-      '<h2 style="margin:0 0 8px;font-size:22px;color:#201f1d">Bedankt voor uw aanvraag, ' + firstName + '</h2>' +
-      '<p style="margin:0 0 4px;font-size:14px;color:#6b6560">Offertenummer: <strong style="color:#201f1d">' + offerteNr + '</strong></p>' +
-      '<p style="margin:0 0 24px;font-size:15px;color:#6b6560;line-height:1.6">Wij hebben uw offerteaanvraag in goede orde ontvangen. Hieronder vindt u een overzicht. Wij nemen binnen &eacute;&eacute;n werkdag contact met u op.</p>' +
-      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden">' +
-        '<tr style="background:#f8f6f2"><td style="padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Product</td><td style="padding:10px 12px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px;text-align:center">Aantal</td><td style="padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px;text-align:right">Prijs</td></tr>' +
+    '<div style="background:#b5613a;padding:3px 0"></div>' +
+    '<div style="background:#ffffff;padding:40px 32px 32px">' +
+      '<table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px"><tr>' +
+        '<td style="width:48px;height:48px;background:#f0ebe4;border-radius:50%;text-align:center;vertical-align:middle">' +
+          '<span style="font-size:24px;line-height:48px;color:#b5613a">&#10003;</span>' +
+        '</td>' +
+        '<td style="padding-left:16px;vertical-align:middle">' +
+          '<h2 style="margin:0;font-size:22px;font-weight:700;color:#201f1d;line-height:1.2">Bedankt, ' + firstName + '</h2>' +
+          '<p style="margin:2px 0 0;font-size:14px;color:#9a9590">Uw offerteaanvraag is ontvangen</p>' +
+        '</td>' +
+      '</tr></table>' +
+      '<table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:28px"><tr>' +
+        '<td style="background:#f8f6f2;padding:12px 20px;border-radius:8px">' +
+          '<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr>' +
+            '<td style="font-size:13px;color:#6b6560">Offertenummer</td>' +
+            '<td style="font-size:13px;color:#6b6560;text-align:right">Datum</td>' +
+          '</tr><tr>' +
+            '<td style="font-size:15px;font-weight:700;color:#201f1d;padding-top:2px">' + offerteNr + '</td>' +
+            '<td style="font-size:15px;color:#201f1d;text-align:right;padding-top:2px">' + datum + '</td>' +
+          '</tr></table>' +
+        '</td>' +
+      '</tr></table>' +
+      '<p style="margin:0 0 24px;font-size:15px;color:#6b6560;line-height:1.7">Wij hebben uw aanvraag in goede orde ontvangen en nemen binnen <strong style="color:#201f1d">&eacute;&eacute;n werkdag</strong> contact met u op voor een vrijblijvende offerte op maat.</p>' +
+      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden;margin-bottom:24px">' +
+        '<tr style="background:#f8f6f2">' +
+          '<td style="padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Product</td>' +
+          '<td style="padding:12px 12px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:center">Aantal</td>' +
+          '<td style="padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right">Prijs</td>' +
+        '</tr>' +
         productRows +
-        '<tr><td colspan="2" style="padding:12px 16px;font-size:15px;font-weight:700;text-align:right">Totaal (incl. btw)</td><td style="padding:12px 16px;font-size:15px;font-weight:700;text-align:right;color:#b5613a">' + formatPrice(subtotal) + '</td></tr>' +
+        '<tr style="background:#f8f6f2">' +
+          '<td colspan="2" style="padding:16px 20px;font-size:16px;font-weight:700;text-align:right;color:#201f1d">Totaal (incl. btw)</td>' +
+          '<td style="padding:16px 20px;font-size:18px;font-weight:700;text-align:right;color:#b5613a">' + formatPrice(subtotal) + '</td>' +
+        '</tr>' +
       '</table>' +
-      (opmerking ? '<p style="margin:16px 0 0;padding:12px 16px;background:#f8f6f2;border-radius:8px;font-size:14px;color:#201f1d"><strong>Uw opmerking:</strong> ' + opmerking + '</p>' : '') +
+      (opmerking ? '<div style="padding:14px 20px;background:#f8f6f2;border-radius:8px;border-left:3px solid #b5613a;margin-bottom:24px"><p style="margin:0;font-size:13px;font-weight:600;color:#b5613a;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Uw opmerking</p><p style="margin:0;font-size:14px;color:#201f1d;line-height:1.5">' + opmerking + '</p></div>' : '') +
+      '<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden">' +
+        '<tr><td style="background:#f8f6f2;padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Uw gegevens</td></tr>' +
+        '<tr><td style="padding:16px 20px;font-size:14px;color:#201f1d;line-height:2">' +
+          '<strong>Naam:</strong> ' + naam + '<br>' +
+          '<strong>E-mail:</strong> ' + email + '<br>' +
+          '<strong>Telefoon:</strong> ' + telefoon +
+        '</td></tr>' +
+      '</table>' +
     '</div>' +
-    '<div style="background:#f8f6f2;padding:24px;text-align:center;border-top:1px solid #ebe7e0">' +
-      '<p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#201f1d">Yalcin Tapijt &amp; Woninginrichting</p>' +
-      '<p style="margin:0 0 4px;font-size:13px;color:#6b6560">Apeldoornselaan 243, 2573 LJ Den Haag</p>' +
-      '<p style="margin:0;font-size:13px;color:#6b6560">070 390 7020 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+    '<div style="background:#201f1d;padding:28px 32px;text-align:center">' +
+      '<p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#ffffff">Yalcin Tapijt &amp; Woninginrichting</p>' +
+      '<p style="margin:0 0 4px;font-size:12px;color:#a09d98">Apeldoornselaan 243, 2573 LJ Den Haag</p>' +
+      '<p style="margin:0 0 12px;font-size:12px;color:#a09d98">070 390 7020 &nbsp;&middot;&nbsp; info@yalcininterieur.nl</p>' +
+      '<p style="margin:0;font-size:11px;color:#6b6560">Deze offerte is vrijblijvend. Prijzen zijn indicatief en inclusief btw.</p>' +
     '</div>' +
-  '</div>';
+  '</div></body></html>';
 }
 
 function submitOfferte(e) {
@@ -495,23 +532,39 @@ function submitOfferte(e) {
   btn.disabled = true;
   btn.textContent = 'Versturen...';
 
-  var notifHtml = '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d">' +
-    '<div style="background:#b5613a;padding:20px 24px"><h1 style="margin:0;font-size:20px;color:#fff">Webshop offerte ' + offerteNr + '</h1></div>' +
-    '<div style="padding:24px">' +
-      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden;margin-bottom:16px">' +
-        '<tr><td style="background:#f8f6f2;padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Klantgegevens</td></tr>' +
-        '<tr><td style="padding:12px 16px;font-size:14px;line-height:1.8">' +
+  var datum = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  var productRowsNotif = cart.map(function (item) {
+    return '<tr><td style="padding:12px 20px;border-bottom:1px solid #ebe7e0;font-size:14px">' +
+      '<strong>' + item.title + '</strong>' + (item.coll ? ' <span style="color:#9a9590">(' + item.coll + ')</span>' : '') +
+      '</td><td style="padding:12px 12px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:center">' + item.qty + 'x</td>' +
+      '<td style="padding:12px 20px;border-bottom:1px solid #ebe7e0;font-size:14px;text-align:right;font-weight:600">' + formatPrice(item.price * item.qty) + '</td></tr>';
+  }).join('');
+
+  var notifHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#f4f1ec">' +
+    '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d">' +
+    '<div style="background:#b5613a;padding:24px 32px">' +
+      '<h1 style="margin:0;font-size:20px;color:#fff;font-weight:600">Webshop offerte ' + offerteNr + '</h1>' +
+      '<p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.7)">' + datum + '</p>' +
+    '</div>' +
+    '<div style="background:#ffffff;padding:28px 32px">' +
+      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden;margin-bottom:20px">' +
+        '<tr><td style="background:#f8f6f2;padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Klantgegevens</td></tr>' +
+        '<tr><td style="padding:16px 20px;font-size:14px;line-height:2">' +
           '<strong>Naam:</strong> ' + naam + '<br>' +
-          '<strong>E-mail:</strong> <a href="mailto:' + email + '">' + email + '</a><br>' +
-          '<strong>Telefoon:</strong> <a href="tel:' + telefoon + '">' + telefoon + '</a>' +
+          '<strong>E-mail:</strong> <a href="mailto:' + email + '" style="color:#b5613a">' + email + '</a><br>' +
+          '<strong>Telefoon:</strong> <a href="tel:' + telefoon + '" style="color:#b5613a">' + telefoon + '</a>' +
           (opmerking ? '<br><strong>Opmerking:</strong> ' + opmerking : '') +
         '</td></tr></table>' +
-      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden">' +
-        '<tr><td style="background:#f8f6f2;padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Producten</td></tr>' +
-        '<tr><td style="padding:12px 16px;font-size:14px;white-space:pre-line">' + details + '</td></tr>' +
-        '<tr><td style="padding:12px 16px;font-size:15px;font-weight:700;border-top:1px solid #ebe7e0">Totaal: ' + formatPrice(subtotal) + '</td></tr>' +
+      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:10px;overflow:hidden">' +
+        '<tr style="background:#f8f6f2"><td style="padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px">Product</td><td style="padding:12px 12px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:center">Aantal</td><td style="padding:12px 20px;font-size:11px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1.5px;text-align:right">Prijs</td></tr>' +
+        productRowsNotif +
+        '<tr style="background:#f8f6f2"><td colspan="2" style="padding:14px 20px;font-size:15px;font-weight:700;text-align:right">Totaal (incl. btw)</td><td style="padding:14px 20px;font-size:16px;font-weight:700;text-align:right;color:#b5613a">' + formatPrice(subtotal) + '</td></tr>' +
       '</table>' +
-    '</div></div>';
+    '</div>' +
+    '<div style="background:#201f1d;padding:20px 32px;text-align:center">' +
+      '<p style="margin:0;font-size:11px;color:#6b6560">Yalcin Tapijt &amp; Woninginrichting &nbsp;&middot;&nbsp; Apeldoornselaan 243 &nbsp;&middot;&nbsp; 070 390 7020</p>' +
+    '</div>' +
+  '</div></body></html>';
 
   var body = {
     subject: 'Webshop offerte ' + offerteNr,
