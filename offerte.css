@@ -68,7 +68,7 @@
 .q-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 14px; }
 .q-card {
   position: relative; border: 1px solid var(--line-2); background: var(--paper-2);
-  border-radius: var(--radius); padding: 22px; cursor: pointer;
+  border-radius: var(--radius); padding: 24px; cursor: pointer;
   transition: border-color .3s var(--ease), background .3s var(--ease), transform .3s var(--ease);
 }
 .q-card:hover { border-color: var(--wood); transform: translateY(-2px); }
@@ -110,7 +110,7 @@
 .q-input.err, .q-select.err { border-color: var(--clay-deep); background: #fbf0ea; }
 
 /* stepper number */
-.q-stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
+.q-stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--line-2); border-radius: var(--radius-pill); overflow: hidden; background: var(--paper-2); }
 .q-stepper button { width: 48px; background: transparent; border: 0; font-size: 1.3rem; color: var(--ink); transition: background .25s; }
 .q-stepper button:hover { background: var(--sand); }
 .q-stepper input { width: 72px; text-align: center; border: 0; border-inline: 1px solid var(--line-2); background: transparent; font-size: 1.05rem; font-weight: 600; color: var(--ink); }

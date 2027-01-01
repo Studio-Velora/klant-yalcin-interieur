@@ -39,17 +39,17 @@ body.promo-closed .filter-bar { top: 68px; }
   gap: 20px; overflow-x: auto; scrollbar-width: none;
 }
 .filter-bar-inner::-webkit-scrollbar { display: none; }
-.filter-tabs { display: flex; gap: 0; }
+.filter-tabs { display: flex; gap: 6px; padding: 10px 0; }
 .ftab {
-  padding: 1.1em 1.5em;
-  font-size: .84rem; font-weight: 600; letter-spacing: .01em;
-  color: var(--ink-faint); background: none; border: none;
-  border-bottom: 2px solid transparent;
-  transition: color .3s var(--ease), border-color .3s var(--ease);
+  padding: .6em 1.2em;
+  font-size: .84rem; font-weight: 500; letter-spacing: .01em;
+  color: var(--ink-faint); background: none; border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: color .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease);
   white-space: nowrap;
 }
-.ftab:hover { color: var(--ink); }
-.ftab.on { color: var(--ink); border-bottom-color: var(--clay); }
+.ftab:hover { color: var(--ink); background: var(--sand); }
+.ftab.on { color: var(--ink); background: var(--paper-2); border-color: var(--line); }
 
 .filter-sort {
   display: flex; align-items: center; gap: 10px;
@@ -58,7 +58,7 @@ body.promo-closed .filter-bar { top: 68px; }
 .shop-search {
   display: flex; align-items: center; gap: 8px;
   background: none; border: 1px solid var(--line-2);
-  border-radius: var(--radius); padding: .4em .8em;
+  border-radius: var(--radius-pill); padding: .5em 1em;
   transition: border-color .3s var(--ease);
 }
 .shop-search:focus-within { border-color: var(--clay); }
@@ -78,11 +78,11 @@ body.promo-closed .filter-bar { top: 68px; }
 }
 .sort-select {
   background: none; border: 1px solid var(--line-2);
-  border-radius: var(--radius); padding: .4em .8em;
+  border-radius: var(--radius-pill); padding: .5em 1em;
   font-family: var(--body); font-size: .84rem; color: var(--ink);
-  appearance: none; padding-right: 2em;
+  appearance: none; padding-right: 2.2em;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235d5547'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right .6em center;
+  background-repeat: no-repeat; background-position: right .8em center;
   cursor: pointer;
 }
 
@@ -301,10 +301,11 @@ body.promo-closed .filter-bar { top: 68px; }
   width: 100%; justify-content: center; padding: 1.2em;
   font-size: 1rem; font-weight: 700;
   background: var(--clay); color: var(--cream); border: none;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   display: flex; align-items: center; gap: .6em;
   transition: background .35s var(--ease);
   font-family: var(--body); letter-spacing: .01em;
+  min-height: 52px;
 }
 .btn-checkout:hover { background: var(--clay-deep); }
 .cart-note {
@@ -344,7 +345,7 @@ body.promo-closed .filter-bar { top: 68px; }
 }
 .modal-overlay.open { opacity: 1; pointer-events: all; }
 .modal-box {
-  background: var(--paper-2); border-radius: var(--radius);
+  background: var(--paper-2); border-radius: var(--radius-lg);
   max-width: 900px; width: 100%; max-height: 92vh;
   overflow-y: auto; position: relative;
   box-shadow: var(--shadow-lg);
@@ -389,7 +390,7 @@ body.promo-closed .filter-bar { top: 68px; }
 .modal-add {
   width: 100%; padding: 1.15em;
   background: var(--clay); color: var(--cream);
-  border: none; border-radius: var(--radius);
+  border: none; border-radius: var(--radius-pill);
   font-family: var(--display); font-size: 1.1rem; font-weight: 500;
   display: flex; align-items: center; justify-content: center; gap: .6em;
   transition: background .35s var(--ease); margin-top: auto;
@@ -476,7 +477,7 @@ body.promo-closed .filter-bar { top: 68px; }
 @keyframes bubblePop { 0%{transform:scale(1)} 40%{transform:scale(1.6)} 100%{transform:scale(1)} }
 .cart-bubble.pop { animation: bubblePop .45s var(--ease); }
 .is-added { background: var(--ink) !important; color: var(--cream) !important; }
-@media (prefers-reduced-motion: reduce) { .nav-cart-btn.cart-bump, .cart-bubble.pop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-cart-btn.cart-bump, .cart-bubble.pop { animation: none !important; } }
 
 .color-none { padding: 10px; font-size: .82rem; color: var(--ink-faint); }
 
