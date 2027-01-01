@@ -1,12 +1,10 @@
 /* =========================================================================
    Yalcin — Offerte wizard (multi-item per dienst)
    Vanilla JS, no build step.
-   Aanvragen worden verstuurd via Web3Forms (api.web3forms.com).
+   Aanvragen worden verstuurd via Resend (serverless function /api/offerte).
    ========================================================================= */
 (function () {
   "use strict";
-
-  var WEB3FORMS_KEY = "d6059f23-6621-4902-a390-707ee5a1571e";
 
   var SERVICES = {
     vloeren:         { label: "Vloeren",                  icon: "01", item: "Vloer",          addLabel: "Nog een vloer toevoegen",        addable: true },
@@ -418,27 +416,17 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     var body = {
-      access_key: WEB3FORMS_KEY,
-      _subject: data.subject,
-      _template: "box",
-      _captcha: "false",
-      _replyto: data.email,
-      from_name: "Yalcin Offerte",
-      _autoresponse: buildAutoresponse(data),
-      _autoresponse_subject: "Uw offerteaanvraag bij Yalcin Woninginrichting",
-      _autoresponse_from: "Yalcin Woninginrichting",
-      Diensten: data.diensten,
-      Details: data.details,
-      Planning: data.planning,
-      Budget: data.budget,
-      Opmerking: data.opmerking,
-      Naam: data.naam,
-      "E-mail": data.email,
-      Telefoon: data.telefoon,
-      Plaats: data.plaats
+      subject: data.subject,
+      naam: data.naam,
+      email: data.email,
+      telefoon: data.telefoon,
+      plaats: data.plaats,
+      notificationHtml: buildNotificationHtml(data),
+      autoresponseHtml: buildAutoresponse(data),
+      autoresponseSubject: "Uw offerteaanvraag bij Yalcin Woninginrichting"
     };
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body)
+    fetch("/api/offerte", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
     }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function (j) { if (!j.success) throw new Error("niet verstuurd"); done(); })
       .catch(function () {

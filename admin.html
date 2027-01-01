@@ -200,11 +200,36 @@
     <input type="password" id="gatePw" placeholder="Wachtwoord" autocomplete="current-password" required autofocus>
     <button type="submit">Openen</button>
     <div class="err" id="gateErr" role="alert"></div>
+    <div style="margin-top:14px"><a href="#" id="forgotLink" style="font-size:.82rem;color:#7a7165">Wachtwoord vergeten?</a></div>
+  </form>
+  <form id="resetForm" autocomplete="off" style="display:none;background:#fff;border:1px solid #e4ddd0;border-radius:10px;padding:28px;width:100%;max-width:340px;box-shadow:0 8px 30px rgba(0,0,0,.08)">
+    <h2 style="font-size:1.15rem;margin-bottom:4px;color:#2a2620">Wachtwoord resetten</h2>
+    <p id="resetMsg" style="font-size:.85rem;color:#7a7165;margin-bottom:16px">We sturen een code naar het e-mailadres van de beheerder.</p>
+    <div id="resetStep1">
+      <button type="button" id="sendCodeBtn" style="width:100%;padding:11px;border:0;border-radius:6px;background:#b5613a;color:#fff;font:inherit;font-weight:600;cursor:pointer">Stuur resetcode</button>
+    </div>
+    <div id="resetStep2" style="display:none">
+      <input type="text" id="resetCode" placeholder="Vul de code in" style="width:100%;padding:11px 12px;border:1px solid #d6cdbd;border-radius:6px;font:inherit;margin-bottom:10px;text-align:center;letter-spacing:.2em" required>
+      <button type="button" id="verifyCodeBtn" style="width:100%;padding:11px;border:0;border-radius:6px;background:#b5613a;color:#fff;font:inherit;font-weight:600;cursor:pointer">Verifieer code</button>
+    </div>
+    <div id="resetStep3" style="display:none">
+      <input type="password" id="newPw" placeholder="Nieuw wachtwoord" style="width:100%;padding:11px 12px;border:1px solid #d6cdbd;border-radius:6px;font:inherit;margin-bottom:10px" required>
+      <input type="password" id="newPw2" placeholder="Herhaal wachtwoord" style="width:100%;padding:11px 12px;border:1px solid #d6cdbd;border-radius:6px;font:inherit;margin-bottom:10px" required>
+      <button type="button" id="saveNewPwBtn" style="width:100%;padding:11px;border:0;border-radius:6px;background:#b5613a;color:#fff;font:inherit;font-weight:600;cursor:pointer">Wachtwoord opslaan</button>
+    </div>
+    <div class="err" id="resetErr" role="alert" style="color:#b3261e;font-size:.82rem;min-height:1.1em;margin-top:8px"></div>
+    <div style="margin-top:14px"><a href="#" id="backToLogin" style="font-size:.82rem;color:#7a7165">Terug naar inloggen</a></div>
   </form>
 </div>
 <script>
 (function () {
-  var HASH = '22505b25efda5373f5fee60c8bedbdd82feef51aed326cafbdacaaac09e72c61', SALT = 'yalcin-admin-v1';
+  var DEFAULT_HASH = '22505b25efda5373f5fee60c8bedbdd82feef51aed326cafbdacaaac09e72c61', SALT = 'yalcin-admin-v1';
+  var RESET_EMAIL = 'info@yalcininterieur.nl';
+
+  function getHash() {
+    try { return localStorage.getItem('yalcin_admin_hash') || DEFAULT_HASH; } catch (e) { return DEFAULT_HASH; }
+  }
+
   var form = document.getElementById('gateForm');
   function unlock() {
     try { sessionStorage.setItem('yalcin_admin_ok', '1'); } catch (e) {}
@@ -219,7 +244,86 @@
     var err = document.getElementById('gateErr');
     if (!window.crypto || !crypto.subtle) { err.textContent = 'Open deze pagina via https om in te loggen.'; return; }
     var h = await sha256(SALT + document.getElementById('gatePw').value);
-    if (h === HASH) { unlock(); } else { err.textContent = 'Onjuist wachtwoord.'; document.getElementById('gatePw').select(); }
+    if (h === getHash()) { unlock(); } else { err.textContent = 'Onjuist wachtwoord.'; document.getElementById('gatePw').select(); }
+  });
+
+  var resetCode = '';
+  var gateForm = document.getElementById('gateForm');
+  var resetForm = document.getElementById('resetForm');
+
+  document.getElementById('forgotLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    gateForm.style.display = 'none';
+    resetForm.style.display = '';
+    document.getElementById('resetStep1').style.display = '';
+    document.getElementById('resetStep2').style.display = 'none';
+    document.getElementById('resetStep3').style.display = 'none';
+    document.getElementById('resetMsg').textContent = 'We sturen een code naar het e-mailadres van de beheerder.';
+    document.getElementById('resetErr').textContent = '';
+  });
+
+  document.getElementById('backToLogin').addEventListener('click', function (e) {
+    e.preventDefault();
+    resetForm.style.display = 'none';
+    gateForm.style.display = '';
+  });
+
+  document.getElementById('sendCodeBtn').addEventListener('click', async function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'Versturen...';
+    resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+    try {
+      var res = await fetch('/api/offerte', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subject: 'Wachtwoord reset - Yalcin Dashboard',
+          naam: 'Dashboard',
+          email: RESET_EMAIL,
+          notificationHtml: '<div style="max-width:500px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;padding:32px;text-align:center">' +
+            '<h1 style="font-size:20px;color:#201f1d;margin:0 0 16px">Wachtwoord reset</h1>' +
+            '<p style="font-size:42px;font-weight:700;color:#b5613a;letter-spacing:8px;margin:0 0 16px">' + resetCode + '</p>' +
+            '<p style="font-size:14px;color:#6b6560">Voer deze code in op de dashboard-pagina om je wachtwoord te wijzigen.</p>' +
+            '<p style="font-size:13px;color:#a09d98;margin-top:24px">Heb je dit niet aangevraagd? Negeer dit bericht.</p></div>'
+        })
+      });
+      if (!res.ok) throw new Error();
+      document.getElementById('resetStep1').style.display = 'none';
+      document.getElementById('resetStep2').style.display = '';
+      document.getElementById('resetMsg').textContent = 'Code verstuurd naar ' + RESET_EMAIL.replace(/(.{2}).*@/, '$1***@');
+    } catch (e) {
+      document.getElementById('resetErr').textContent = 'Versturen mislukt. Probeer het later opnieuw.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Stuur resetcode';
+  });
+
+  document.getElementById('verifyCodeBtn').addEventListener('click', function () {
+    var input = document.getElementById('resetCode').value.trim();
+    if (input === resetCode) {
+      document.getElementById('resetStep2').style.display = 'none';
+      document.getElementById('resetStep3').style.display = '';
+      document.getElementById('resetMsg').textContent = 'Code correct. Kies een nieuw wachtwoord.';
+      document.getElementById('resetErr').textContent = '';
+    } else {
+      document.getElementById('resetErr').textContent = 'Onjuiste code. Controleer je e-mail.';
+    }
+  });
+
+  document.getElementById('saveNewPwBtn').addEventListener('click', async function () {
+    var pw1 = document.getElementById('newPw').value;
+    var pw2 = document.getElementById('newPw2').value;
+    var err = document.getElementById('resetErr');
+    if (pw1.length < 6) { err.textContent = 'Wachtwoord moet minimaal 6 tekens zijn.'; return; }
+    if (pw1 !== pw2) { err.textContent = 'Wachtwoorden komen niet overeen.'; return; }
+    var h = await sha256(SALT + pw1);
+    try { localStorage.setItem('yalcin_admin_hash', h); } catch (e) { err.textContent = 'Opslaan mislukt.'; return; }
+    resetForm.style.display = 'none';
+    gateForm.style.display = '';
+    document.getElementById('gateErr').textContent = '';
+    document.getElementById('gatePw').value = '';
+    document.getElementById('gatePw').placeholder = 'Nieuw wachtwoord ingesteld';
   });
 })();
 </script>

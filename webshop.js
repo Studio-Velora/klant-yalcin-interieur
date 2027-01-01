@@ -3,7 +3,7 @@
    Offerte aanvragen i.p.v. directe betaling
    ========================================================================= */
 
-var WEB3FORMS_KEY = 'd6059f23-6621-4902-a390-707ee5a1571e';
+/* Aanvragen via Resend serverless function */
 
 /* ---- Prijs formatteren ---- */
 function formatPrice(amount) {
@@ -495,28 +495,37 @@ function submitOfferte(e) {
   btn.disabled = true;
   btn.textContent = 'Versturen...';
 
+  var notifHtml = '<div style="max-width:600px;margin:0 auto;font-family:Helvetica,Arial,sans-serif;color:#201f1d">' +
+    '<div style="background:#b5613a;padding:20px 24px"><h1 style="margin:0;font-size:20px;color:#fff">Webshop offerte ' + offerteNr + '</h1></div>' +
+    '<div style="padding:24px">' +
+      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden;margin-bottom:16px">' +
+        '<tr><td style="background:#f8f6f2;padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Klantgegevens</td></tr>' +
+        '<tr><td style="padding:12px 16px;font-size:14px;line-height:1.8">' +
+          '<strong>Naam:</strong> ' + naam + '<br>' +
+          '<strong>E-mail:</strong> <a href="mailto:' + email + '">' + email + '</a><br>' +
+          '<strong>Telefoon:</strong> <a href="tel:' + telefoon + '">' + telefoon + '</a>' +
+          (opmerking ? '<br><strong>Opmerking:</strong> ' + opmerking : '') +
+        '</td></tr></table>' +
+      '<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ebe7e0;border-radius:8px;overflow:hidden">' +
+        '<tr><td style="background:#f8f6f2;padding:10px 16px;font-size:12px;font-weight:700;color:#b5613a;text-transform:uppercase;letter-spacing:1px">Producten</td></tr>' +
+        '<tr><td style="padding:12px 16px;font-size:14px;white-space:pre-line">' + details + '</td></tr>' +
+        '<tr><td style="padding:12px 16px;font-size:15px;font-weight:700;border-top:1px solid #ebe7e0">Totaal: ' + formatPrice(subtotal) + '</td></tr>' +
+      '</table>' +
+    '</div></div>';
+
   var body = {
-    access_key: WEB3FORMS_KEY,
-    _subject: 'Nieuwe offerte aanvraag ' + offerteNr,
-    _template: 'box',
-    _captcha: 'false',
-    _replyto: email,
-    from_name: 'Yalcin Webshop',
-    _autoresponse: buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, subtotal),
-    _autoresponse_subject: 'Uw offerte ' + offerteNr + ' bij Yalcin Woninginrichting',
-    _autoresponse_from: 'Yalcin Woninginrichting',
-    'Offerte nummer': offerteNr,
-    Naam: naam,
-    'E-mail': email,
-    Telefoon: telefoon,
-    Opmerking: opmerking || '—',
-    Producten: details,
-    'Totaal (incl. btw)': formatPrice(subtotal)
+    subject: 'Webshop offerte ' + offerteNr,
+    naam: naam,
+    email: email,
+    telefoon: telefoon,
+    notificationHtml: notifHtml,
+    autoresponseHtml: buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, subtotal),
+    autoresponseSubject: 'Uw offerte ' + offerteNr + ' bij Yalcin Woninginrichting'
   };
 
-  fetch('https://api.web3forms.com/submit', {
+  fetch('/api/offerte', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   })
   .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
