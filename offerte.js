@@ -1,13 +1,12 @@
 /* =========================================================================
    Yalcin — Offerte wizard (multi-item per dienst)
    Vanilla JS, no build step.
-   Aanvragen worden verstuurd naar MAIL_TO via FormSubmit (formsubmit.co).
-   Bij de allereerste aanvraag stuurt FormSubmit een bevestigingsmail naar dat adres; die moet eenmalig worden bevestigd.
+   Aanvragen worden verstuurd via Web3Forms (api.web3forms.com).
    ========================================================================= */
 (function () {
   "use strict";
 
-  var MAIL_TO = "info@yalcininterieur.nl";
+  var WEB3FORMS_KEY = "d6059f23-6621-4902-a390-707ee5a1571e";
 
   var SERVICES = {
     vloeren:         { label: "Vloeren",                  icon: "01", item: "Vloer",          addLabel: "Nog een vloer toevoegen",        addable: true },
@@ -342,10 +341,12 @@
       Postcode: data.postcode,
       Plaats: data.plaats
     };
-    fetch("https://formsubmit.co/ajax/" + MAIL_TO, {
+    body.access_key = WEB3FORMS_KEY;
+    body.from_name = "Yalcin Offerte";
+    fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body)
     }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function (j) { if (j && (j.success === false || j.success === "false")) throw new Error("niet verstuurd"); done(); })
+      .then(function (j) { if (!j.success) throw new Error("niet verstuurd"); done(); })
       .catch(function () {
         btn.disabled = false; btn.innerHTML = "Aanvraag versturen <span class=\"arr\">→</span>";
         var err = $("#q-submit-error");

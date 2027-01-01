@@ -3,7 +3,7 @@
    Offerte aanvragen i.p.v. directe betaling
    ========================================================================= */
 
-var OFFERTE_MAIL = 'yalcintapijt@gmail.com';
+var WEB3FORMS_KEY = 'd6059f23-6621-4902-a390-707ee5a1571e';
 
 /* ---- Prijs formatteren ---- */
 function formatPrice(amount) {
@@ -455,10 +455,9 @@ function submitOfferte(e) {
   btn.textContent = 'Versturen...';
 
   var body = {
-    _subject: 'Nieuwe offerte aanvraag ' + offerteNr,
-    _template: 'table',
-    _captcha: 'false',
-    _replyto: email,
+    subject: 'Nieuwe offerte aanvraag ' + offerteNr,
+    replyto: email,
+    botcheck: '',
     'Offerte nummer': offerteNr,
     'Naam': naam,
     'E-mail': email,
@@ -468,13 +467,16 @@ function submitOfferte(e) {
     'Totaal (incl. btw)': formatPrice(subtotal)
   };
 
-  fetch('https://formsubmit.co/ajax/' + OFFERTE_MAIL, {
+  body.access_key = WEB3FORMS_KEY;
+  body.from_name = 'Yalcin Webshop';
+
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify(body)
   })
   .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-  .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error('niet verstuurd'); showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal); })
+  .then(function (j) { if (!j.success) throw new Error('niet verstuurd'); showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal); })
   .catch(function () {
     btn.disabled = false;
     btn.textContent = 'Offerte versturen';
