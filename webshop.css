@@ -508,3 +508,79 @@ body.promo-closed .filter-bar { top: 68px; }
 }
 @media (max-width: 1000px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .cat-sale-badge { display: none; } }
+
+/* ---- Offerte overlay ---- */
+.offerte-overlay {
+  position: fixed; inset: 0; z-index: 1100;
+  background: rgba(32,31,29,.55); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.offerte-overlay.open { opacity: 1; pointer-events: auto; }
+.offerte-box {
+  position: relative; background: #fff; border-radius: 16px;
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+  overflow-y: auto; padding: 32px; box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+.offerte-close {
+  position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+  background: var(--paper-2,#f5f4f2); border: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.offerte-close svg { width: 18px; height: 18px; stroke: var(--ink,#201f1d); stroke-width: 2; fill: none; }
+.offerte-close:hover { background: var(--sand,#ebe8e3); }
+.offerte-title { font-family: var(--serif,'Newsreader',serif); font-size: 1.5rem; margin: 0 0 4px; }
+.offerte-sub { color: var(--ink-faint,#8a8680); font-size: .88rem; margin: 0 0 20px; }
+
+.off-summary { background: var(--paper-2,#f5f4f2); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+.off-summary h4 { margin: 0 0 12px; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint,#8a8680); }
+.off-items { display: flex; flex-direction: column; gap: 10px; }
+.off-item { display: flex; align-items: center; gap: 12px; }
+.off-item-img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.off-item-ph { background: var(--sand,#ebe8e3); }
+.off-item-info { flex: 1; min-width: 0; }
+.off-item-name { font-weight: 600; font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.off-item-coll { font-size: .72rem; color: var(--ink-faint,#8a8680); }
+.off-item-meta { font-size: .78rem; color: var(--ink-faint,#8a8680); }
+.off-item-total { font-weight: 600; font-size: .88rem; flex-shrink: 0; }
+.off-total-row {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(0,0,0,.08); margin-top: 12px; padding-top: 12px;
+  font-weight: 700; font-size: .95rem;
+}
+.off-total-price { font-size: 1.05rem; }
+
+#offerteForm h4 { margin: 0 0 12px; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint,#8a8680); }
+.off-field { margin-bottom: 14px; }
+.off-field label { display: block; font-size: .8rem; font-weight: 500; margin-bottom: 4px; }
+.off-input {
+  width: 100%; padding: 10px 14px; border: 1.5px solid rgba(0,0,0,.12);
+  border-radius: 10px; font-family: var(--body,'DM Sans',sans-serif);
+  font-size: .9rem; background: #fff; transition: border-color .2s;
+  box-sizing: border-box;
+}
+.off-input:focus { outline: none; border-color: var(--clay,#b5613a); }
+.off-input.err { border-color: #c03030; }
+.off-textarea { resize: vertical; min-height: 60px; }
+.off-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .off-row { grid-template-columns: 1fr; } }
+.off-error { color: #c03030; font-size: .82rem; margin: 0 0 12px; }
+.off-submit { width: 100%; margin-top: 4px; }
+
+.off-success { text-align: center; padding: 20px 0; }
+.off-check {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 16px;
+  background: #e8f5e9; display: flex; align-items: center; justify-content: center;
+}
+.off-check svg { width: 28px; height: 28px; stroke: #2e7d32; stroke-width: 2.5; fill: none; }
+.off-success h2 { font-family: var(--serif,'Newsreader',serif); font-size: 1.3rem; margin: 0 0 8px; }
+.off-success p { color: var(--ink-faint,#8a8680); font-size: .9rem; margin: 0 0 24px; line-height: 1.5; }
+.off-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.off-pdf-btn { width: 100%; }
+.off-back-btn {
+  background: none; border: 1.5px solid rgba(0,0,0,.12); border-radius: 999px;
+  padding: 12px 24px; font-family: var(--body,'DM Sans',sans-serif);
+  font-size: .88rem; font-weight: 600; cursor: pointer; width: 100%;
+  transition: border-color .2s;
+}
+.off-back-btn:hover { border-color: var(--ink,#201f1d); }

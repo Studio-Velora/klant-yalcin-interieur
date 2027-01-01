@@ -156,8 +156,8 @@
           <div style="font-size:.92rem;color:var(--ink-soft)">Montage door eigen team</div>
         </div>
         <div>
-          <div style="font-family:var(--display);font-size:1.6rem;color:var(--clay);margin-bottom:.4rem">iDEAL</div>
-          <div style="font-size:.92rem;color:var(--ink-soft)">Veilig online betalen</div>
+          <div style="font-family:var(--display);font-size:1.6rem;color:var(--clay);margin-bottom:.4rem">Offerte</div>
+          <div style="font-size:.92rem;color:var(--ink-soft)">Vrijblijvende prijsopgave</div>
         </div>
         <div>
           <div style="font-family:var(--display);font-size:1.6rem;color:var(--clay);margin-bottom:.4rem">5★</div>
@@ -252,15 +252,80 @@
       <span class="cart-total-price" id="cartTotal">€ 0,00</span>
     </div>
     <button class="btn-checkout" id="checkoutBtn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      Afrekenen
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Offerte aanvragen
     </button>
     <p class="cart-note">
-      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      Veilig betalen via iDEAL &amp; creditcard
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Wij nemen contact met u op voor een prijsopgave op maat
     </p>
   </div>
 </aside>
+
+<!-- ===================== OFFERTE OVERLAY ===================== -->
+<div class="offerte-overlay" id="offerteOverlay" role="dialog" aria-modal="true" aria-label="Offerte aanvragen">
+  <div class="offerte-box">
+    <button class="offerte-close" id="offerteClose" aria-label="Sluiten">
+      <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div id="offerteStep1">
+      <h2 class="offerte-title">Offerte aanvragen</h2>
+      <p class="offerte-sub">Vul uw gegevens in en wij nemen binnen 1 werkdag contact met u op.</p>
+
+      <div class="off-summary">
+        <h4>Uw producten</h4>
+        <div class="off-items" id="offerteItems"></div>
+        <div class="off-total-row">
+          <span>Totaal (incl. btw)</span>
+          <span class="off-total-price" id="offerteTotal"></span>
+        </div>
+      </div>
+
+      <form id="offerteForm" autocomplete="on">
+        <h4>Uw gegevens</h4>
+        <div class="off-field">
+          <label for="offNaam">Naam *</label>
+          <input class="off-input" type="text" id="offNaam" name="naam" autocomplete="name" placeholder="Volledige naam" required>
+        </div>
+        <div class="off-row">
+          <div class="off-field">
+            <label for="offEmail">E-mailadres *</label>
+            <input class="off-input" type="email" id="offEmail" name="email" autocomplete="email" placeholder="naam@voorbeeld.nl" required>
+          </div>
+          <div class="off-field">
+            <label for="offTelefoon">Telefoonnummer *</label>
+            <input class="off-input" type="tel" id="offTelefoon" name="telefoon" autocomplete="tel" placeholder="06 12345678" required>
+          </div>
+        </div>
+        <div class="off-field">
+          <label for="offOpmerking">Opmerkingen</label>
+          <textarea class="off-input off-textarea" id="offOpmerking" name="opmerking" rows="3" placeholder="Bijv. gewenste levertijd, specifieke wensen..."></textarea>
+        </div>
+        <p class="off-error" id="offerteError" style="display:none"></p>
+        <button type="submit" class="btn-checkout off-submit" id="offerteSubmitBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Offerte versturen
+        </button>
+      </form>
+    </div>
+
+    <div id="offerteStep2" style="display:none">
+      <div class="off-success">
+        <div class="off-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <h2>Bedankt voor uw aanvraag</h2>
+        <p>Uw offerte <strong id="offerteNrDisplay"></strong> is succesvol verstuurd. Wij nemen binnen 1 werkdag persoonlijk contact met u op.</p>
+        <div class="off-actions">
+          <button class="btn-checkout off-pdf-btn" id="offertePdfBtn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Download offerte als PDF
+          </button>
+          <button class="off-back-btn" id="offerteNewBtn" type="button">Verder winkelen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ===================== PRODUCT MODAL ===================== -->
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Product details">
@@ -282,8 +347,9 @@
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="main.js"></script>
-<script src="webshop.js?v=12"></script>
+<script src="webshop.js?v=13"></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 

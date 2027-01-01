@@ -564,11 +564,10 @@ function renderProduct(product, allProducts) {
           </button>
 
           <div class="payment-strip">
-            <span>Betaalopties:</span>
-            <span class="pay-badge">iDEAL</span>
-            <span class="pay-badge">Creditcard</span>
-            <span class="pay-badge">Achteraf</span>
-            <span class="pay-badge">Bankoverschrijving</span>
+            <span>Onze service:</span>
+            <span class="pay-badge">Vrijblijvend</span>
+            <span class="pay-badge">Op maat</span>
+            <span class="pay-badge">Persoonlijk advies</span>
           </div>
 
           <ul class="prod-usps">

@@ -1,9 +1,9 @@
 /* =========================================================================
    Yalcin Webshop — laadt producten uit products.json
-   Checkout via Shopify cart permalink
+   Offerte aanvragen i.p.v. directe betaling
    ========================================================================= */
 
-const STORE = 'yalcin-interieur-2.myshopify.com';
+var OFFERTE_MAIL = 'yalcintapijt@gmail.com';
 
 /* ---- Prijs formatteren ---- */
 function formatPrice(amount) {
@@ -373,12 +373,227 @@ function closeCart() {
   document.body.style.overflow = '';
 }
 
-/* ---- Checkout via Shopify cart permalink ---- */
-function checkout() {
+/* ---- Offerte systeem ---- */
+function generateOfferteNr() {
+  var d = new Date();
+  var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+  var date = '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  var rand = Math.floor(1000 + Math.random() * 9000);
+  return 'YAL-' + date + '-' + rand;
+}
+
+function openOfferteForm() {
   if (cart.length === 0) return;
-  // Shopify cart permalink: /cart/variantId:qty,variantId:qty
-  const items = cart.map(i => `${i.variantId}:${i.qty}`).join(',');
-  window.location.href = `https://${STORE}/cart/${items}`;
+  closeCart();
+
+  var overlay = document.getElementById('offerteOverlay');
+  if (!overlay) return;
+
+  var subtotal = cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+
+  var itemsHtml = cart.map(function (item) {
+    return '<div class="off-item">' +
+      (item.image ? '<img class="off-item-img" src="' + item.image + '" alt="' + item.title + '">' : '<div class="off-item-img off-item-ph"></div>') +
+      '<div class="off-item-info">' +
+        '<div class="off-item-name">' + item.title + '</div>' +
+        (item.coll ? '<div class="off-item-coll">' + item.coll + '</div>' : '') +
+        '<div class="off-item-meta">' + item.qty + '&times; ' + formatPrice(item.price) + '</div>' +
+      '</div>' +
+      '<div class="off-item-total">' + formatPrice(item.price * item.qty) + '</div>' +
+    '</div>';
+  }).join('');
+
+  document.getElementById('offerteItems').innerHTML = itemsHtml;
+  document.getElementById('offerteTotal').textContent = formatPrice(subtotal);
+
+  var form = document.getElementById('offerteForm');
+  if (form) form.reset();
+  document.getElementById('offerteStep1').style.display = '';
+  document.getElementById('offerteStep2').style.display = 'none';
+  var errEl = document.getElementById('offerteError');
+  if (errEl) errEl.style.display = 'none';
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOfferteForm() {
+  var overlay = document.getElementById('offerteOverlay');
+  if (overlay) overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitOfferte(e) {
+  if (e) e.preventDefault();
+
+  var naam = (document.getElementById('offNaam').value || '').trim();
+  var email = (document.getElementById('offEmail').value || '').trim();
+  var telefoon = (document.getElementById('offTelefoon').value || '').trim();
+  var opmerking = (document.getElementById('offOpmerking').value || '').trim();
+
+  var valid = naam.length > 1 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && telefoon.length > 5;
+  document.getElementById('offNaam').classList.toggle('err', naam.length < 2);
+  document.getElementById('offEmail').classList.toggle('err', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
+  document.getElementById('offTelefoon').classList.toggle('err', telefoon.length < 6);
+
+  var errEl = document.getElementById('offerteError');
+  if (!valid) {
+    if (errEl) { errEl.textContent = 'Vul uw naam, een geldig e-mailadres en telefoonnummer in.'; errEl.style.display = ''; }
+    return;
+  }
+  if (errEl) errEl.style.display = 'none';
+
+  var offerteNr = generateOfferteNr();
+  var subtotal = cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+
+  var details = cart.map(function (item) {
+    return item.title + ' (' + (item.coll || '') + ') — ' + item.qty + 'x ' + formatPrice(item.price) + ' = ' + formatPrice(item.price * item.qty);
+  }).join('\n');
+
+  var btn = document.getElementById('offerteSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Versturen...';
+
+  var body = {
+    _subject: 'Nieuwe offerte aanvraag ' + offerteNr,
+    _template: 'table',
+    _captcha: 'false',
+    _replyto: email,
+    'Offerte nummer': offerteNr,
+    'Naam': naam,
+    'E-mail': email,
+    'Telefoon': telefoon,
+    'Opmerking': opmerking || '—',
+    'Producten': details,
+    'Totaal (incl. btw)': formatPrice(subtotal)
+  };
+
+  fetch('https://formsubmit.co/ajax/' + OFFERTE_MAIL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body)
+  })
+  .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+  .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error('niet verstuurd'); showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal); })
+  .catch(function () {
+    btn.disabled = false;
+    btn.textContent = 'Offerte versturen';
+    if (errEl) { errEl.textContent = 'Versturen is niet gelukt. Probeer het later opnieuw of bel ons op 070 390 7020.'; errEl.style.display = ''; }
+  });
+}
+
+function showOfferteConfirmation(offerteNr, naam, email, telefoon, opmerking, subtotal) {
+  document.getElementById('offerteStep1').style.display = 'none';
+  var step2 = document.getElementById('offerteStep2');
+  step2.style.display = '';
+
+  document.getElementById('offerteNrDisplay').textContent = offerteNr;
+
+  step2._offerteData = { offerteNr: offerteNr, naam: naam, email: email, telefoon: telefoon, opmerking: opmerking, subtotal: subtotal, items: JSON.parse(JSON.stringify(cart)) };
+
+  cart = [];
+  saveCart();
+  updateCartUI();
+}
+
+function downloadOffertePDF() {
+  var step2 = document.getElementById('offerteStep2');
+  var data = step2._offerteData;
+  if (!data || typeof jspdf === 'undefined') return;
+
+  var doc = new jspdf.jsPDF();
+  var y = 20;
+  var lm = 20;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.text('Offerte', lm, y);
+  y += 10;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.setTextColor(120);
+  doc.text('Yalcin Tapijt & Woninginrichting', lm, y);
+  y += 5;
+  doc.text('Hoefkade 381, 2526 CP Den Haag', lm, y);
+  y += 5;
+  doc.text('070 390 7020  |  yalcintapijt@gmail.com', lm, y);
+  y += 12;
+
+  doc.setDrawColor(200);
+  doc.line(lm, y, 190, y);
+  y += 10;
+
+  doc.setTextColor(0);
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Offertenummer:', lm, y);
+  doc.setFont('helvetica', 'normal');
+  doc.text(data.offerteNr, 70, y);
+  y += 7;
+  doc.setFont('helvetica', 'bold');
+  doc.text('Datum:', lm, y);
+  doc.setFont('helvetica', 'normal');
+  doc.text(new Date().toLocaleDateString('nl-NL'), 70, y);
+  y += 12;
+
+  doc.setFont('helvetica', 'bold');
+  doc.text('Klantgegevens', lm, y);
+  y += 7;
+  doc.setFont('helvetica', 'normal');
+  doc.text('Naam: ' + data.naam, lm, y); y += 6;
+  doc.text('E-mail: ' + data.email, lm, y); y += 6;
+  doc.text('Telefoon: ' + data.telefoon, lm, y); y += 6;
+  if (data.opmerking) { doc.text('Opmerking: ' + data.opmerking, lm, y); y += 6; }
+  y += 8;
+
+  doc.setDrawColor(200);
+  doc.line(lm, y, 190, y);
+  y += 8;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('Product', lm, y);
+  doc.text('Aantal', 120, y);
+  doc.text('Prijs', 145, y);
+  doc.text('Subtotaal', 170, y);
+  y += 3;
+  doc.setDrawColor(220);
+  doc.line(lm, y, 190, y);
+  y += 6;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  data.items.forEach(function (item) {
+    if (y > 260) { doc.addPage(); y = 20; }
+    var name = item.title;
+    if (name.length > 35) name = name.substring(0, 33) + '...';
+    doc.text(name, lm, y);
+    doc.text('' + item.qty, 125, y);
+    doc.text(formatPrice(item.price), 145, y);
+    doc.text(formatPrice(item.price * item.qty), 170, y);
+    y += 7;
+  });
+
+  y += 4;
+  doc.setDrawColor(200);
+  doc.line(lm, y, 190, y);
+  y += 8;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.text('Totaal (incl. btw):', lm, y);
+  doc.text(formatPrice(data.subtotal), 170, y);
+  y += 14;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(120);
+  doc.text('Deze offerte is vrijblijvend. Prijzen zijn indicatief en inclusief btw.', lm, y);
+  y += 5;
+  doc.text('Neem contact met ons op voor een definitieve prijsopgave op maat.', lm, y);
+
+  doc.save('Offerte-' + data.offerteNr + '.pdf');
 }
 
 /* ---- Toast ---- */
@@ -596,7 +811,15 @@ async function init() {
   document.getElementById('cartBtn')?.addEventListener('click', openCart);
   document.getElementById('cartClose')?.addEventListener('click', closeCart);
   document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
-  document.getElementById('checkoutBtn')?.addEventListener('click', checkout);
+  document.getElementById('checkoutBtn')?.addEventListener('click', openOfferteForm);
+
+  /* Offerte */
+  document.getElementById('offerteOverlay')?.addEventListener('click', function (e) { if (e.target === e.currentTarget) closeOfferteForm(); });
+  document.getElementById('offerteClose')?.addEventListener('click', closeOfferteForm);
+  document.getElementById('offerteForm')?.addEventListener('submit', submitOfferte);
+  document.getElementById('offerteSubmitBtn')?.addEventListener('click', submitOfferte);
+  document.getElementById('offertePdfBtn')?.addEventListener('click', downloadOffertePDF);
+  document.getElementById('offerteNewBtn')?.addEventListener('click', function () { closeOfferteForm(); });
 
   /* Modal */
   document.getElementById('modalOverlay')?.addEventListener('click', e => {
@@ -604,7 +827,7 @@ async function init() {
   });
   document.getElementById('modalClose')?.addEventListener('click', closeModal);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeModal(); closeCart(); }
+    if (e.key === 'Escape') { closeModal(); closeCart(); closeOfferteForm(); }
   });
 }
 
