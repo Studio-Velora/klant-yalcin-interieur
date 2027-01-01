@@ -165,11 +165,7 @@
           <div class="q-field"><label>Telefoon *</label><input class="q-input" type="tel" name="telefoon" autocomplete="tel" placeholder="06 12 34 56 78"></div>
         </div>
         <div class="q-field"><label>E-mailadres *</label><input class="q-input" type="email" name="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
-        <div class="q-field"><label>Adres <span class="hint">optioneel — handig voor het inmeten</span></label><input class="q-input" type="text" name="adres" autocomplete="street-address" placeholder="Straat en huisnummer"></div>
-        <div class="q-row">
-          <div class="q-field"><label>Postcode</label><input class="q-input" type="text" name="postcode" autocomplete="postal-code" placeholder="1234 AB"></div>
-          <div class="q-field"><label>Plaats</label><input class="q-input" type="text" name="plaats" autocomplete="address-level2" placeholder="Den Haag"></div>
-        </div>
+        <div class="q-field"><label>Plaatsnaam <span class="hint">optioneel</span></label><input class="q-input" type="text" name="plaats" autocomplete="address-level2" placeholder="bijv. Den Haag"></div>
         <div class="q-error-msg" id="contact-error">Vul uw naam, een geldig e-mailadres en telefoonnummer in.</div>
 
         <div class="q-actions">
@@ -185,7 +181,7 @@
         <h3>Klopt alles?</h3>
         <p class="q-help">Controleer uw aanvraag. U kunt elk onderdeel nog aanpassen voordat u verstuurt.</p>
         <div class="q-summary" id="summary-rows"></div>
-        <div class="h-captcha" data-captcha="true"></div>
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none!important" tabindex="-1" autocomplete="off">
         <div class="q-actions">
           <button class="btn btn-ghost btn-lg" data-prev>← Terug</button>
           <span class="spacer"></span>
@@ -197,8 +193,9 @@
       <section class="q-step" id="step-success">
         <div class="q-success">
           <div class="mark"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
-          <h3>Bedankt voor uw aanvraag</h3>
-          <p>We hebben uw gegevens ontvangen en nemen binnen één werkdag persoonlijk contact met u op. Tot snel!</p>
+          <h3 id="success-heading">Bedankt voor uw aanvraag</h3>
+          <p id="success-msg">We hebben uw gegevens ontvangen en nemen binnen één werkdag persoonlijk contact met u op. Tot snel!</p>
+          <p id="success-email" style="font-size:.88rem;color:var(--ink-soft);margin-top:8px"></p>
           <a href="index.html" class="btn btn-primary btn-lg">Terug naar de website <span class="arr">→</span></a>
         </div>
       </section>
@@ -207,7 +204,6 @@
   </main>
 </div>
 
-<script src="https://web3forms.com/client/script.js" async defer></script>
 <script src="offerte.js"></script>
 </body>
 </html>

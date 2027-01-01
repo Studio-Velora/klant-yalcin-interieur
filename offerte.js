@@ -266,7 +266,7 @@
     addp(contact, "Naam", collectField("naam"));
     addp(contact, "E-mail", collectField("email"));
     addp(contact, "Telefoon", collectField("telefoon"));
-    addp(contact, "Adres", [collectField("adres"), collectField("postcode"), collectField("plaats")].filter(Boolean).join(", "));
+    addp(contact, "Plaats", collectField("plaats"));
     rows.push(sumRow("Contact", contact.join("") || "—", 3));
 
     host.innerHTML = rows.join("");
@@ -310,7 +310,7 @@
       details: lines.join("\n"),
       planning: collectGroup("planning_termijn"), budget: collectGroup("planning_budget"), opmerking: collectField("planning_opm"),
       naam: collectField("naam"), email: collectField("email"), telefoon: collectField("telefoon"),
-      adres: collectField("adres"), postcode: collectField("postcode"), plaats: collectField("plaats")
+      plaats: collectField("plaats")
     };
   }
 
@@ -322,6 +322,11 @@
       $$(".q-step").forEach(function (e) { e.classList.remove("active"); });
       $("#step-success").classList.add("active");
       $$(".q-step-item").forEach(function (e) { e.classList.add("done"); e.classList.remove("active"); });
+      var firstName = (data.naam || "").split(" ")[0];
+      var h = $("#success-heading");
+      if (h && firstName) h.textContent = "Bedankt voor uw aanvraag, " + firstName;
+      var em = $("#success-email");
+      if (em && data.email) em.textContent = "Een bevestiging is verzonden naar " + data.email;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     var body = {
@@ -337,8 +342,6 @@
       Naam: data.naam,
       "E-mail": data.email,
       Telefoon: data.telefoon,
-      Adres: data.adres,
-      Postcode: data.postcode,
       Plaats: data.plaats
     };
     body.access_key = WEB3FORMS_KEY;
