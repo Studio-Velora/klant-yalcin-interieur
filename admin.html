@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Productbeheer — Yalcin Tapijt & Woninginrichting</title>
+<title>Dashboard — Yalcin Tapijt & Woninginrichting</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +26,44 @@
 
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+
+  /* Login gate */
+  .login-gate { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+  .login-gate.hidden { display: none; }
+  .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 40px 32px; max-width: 380px; width: 100%; text-align: center; }
+  .login-card h1 { font-size: 1.3rem; margin-bottom: 4px; }
+  .login-card p { color: var(--fg-dim); font-size: 0.85rem; margin-bottom: 24px; }
+  .login-card .logo { font-size: 1.6rem; font-weight: 700; margin-bottom: 20px; }
+  .login-card .logo span { color: var(--fg-dim); font-size: 0.7rem; font-weight: 400; display: block; letter-spacing: 0.05em; text-transform: uppercase; }
+  .pin-input { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.1rem; font-family: var(--font); text-align: center; letter-spacing: 0.3em; background: var(--bg); outline: none; }
+  .pin-input:focus { border-color: var(--fg); }
+  .pin-input.error { border-color: var(--miss); animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-4px); } 40%,80% { transform: translateX(4px); } }
+  .login-btn { width: 100%; margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--accent); color: #fff; border: none; font-size: 0.9rem; font-family: var(--font); font-weight: 600; cursor: pointer; }
+  .login-error { color: var(--miss); font-size: 0.8rem; margin-top: 8px; min-height: 1.2em; }
+
+  /* Admin tabs */
+  .admin-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); background: var(--surface); padding: 0 20px; }
+  .admin-tab { padding: 14px 20px; font-size: 0.85rem; font-weight: 500; color: var(--fg-dim); cursor: pointer; border: none; background: none; font-family: var(--font); border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  .admin-tab:hover { color: var(--fg); }
+  .admin-tab.on { color: var(--fg); border-bottom-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.on { display: block; }
+
+  /* Aanvragen */
+  .aanvragen-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .aanvragen-header h2 { font-size: 1.1rem; }
+  .inbox-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+  .inbox-link:hover { opacity: 0.9; }
+  .aanvragen-info { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; }
+  .aanvragen-info h3 { font-size: 0.95rem; margin-bottom: 8px; }
+  .aanvragen-info p { color: var(--fg-dim); font-size: 0.85rem; margin-bottom: 12px; }
+  .aanvragen-info ul { padding-left: 18px; color: var(--fg-dim); font-size: 0.85rem; }
+  .aanvragen-info li { margin-bottom: 6px; }
+  .aanvragen-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+  .aanvr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .aanvr-card h4 { font-size: 0.9rem; margin-bottom: 4px; }
+  .aanvr-card p { font-size: 0.8rem; color: var(--fg-dim); }
 
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 
@@ -190,10 +228,26 @@
 <div class="header">
   <div class="wrap header-inner">
     <div>
-      <h1>Productbeheer</h1>
-      <p>Bekijk, bewerk, voeg toe of verwijder producten. Exporteer het resultaat als je klaar bent.</p>
+      <h1>Dashboard</h1>
+      <p>Yalcin Tapijt &amp; Woninginrichting &mdash; beheer</p>
     </div>
     <div class="header-actions">
+      <button class="btn btn-outline" id="logoutBtn" style="font-size:.78rem">Uitloggen</button>
+    </div>
+  </div>
+</div>
+
+<div class="admin-tabs" id="adminTabs">
+  <button class="admin-tab on" data-tab="producten">Producten</button>
+  <button class="admin-tab" data-tab="aanvragen">Aanvragen</button>
+</div>
+
+<div id="tab-producten" class="tab-panel on">
+
+<div class="wrap" style="padding-top:20px">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+    <h2 style="font-size:1.05rem">Productbeheer</h2>
+    <div style="display:flex;gap:8px">
       <button class="btn btn-outline" id="addBtn">+ Nieuw product</button>
       <button class="btn btn-success" id="exportBtn">Exporteren</button>
     </div>
@@ -230,6 +284,40 @@
   <div id="catalog"></div>
 
 </div>
+</div><!-- /tab-producten -->
+
+<div id="tab-aanvragen" class="tab-panel">
+<div class="wrap" style="padding-top:20px">
+  <div class="aanvragen-header">
+    <h2>Aanvragen</h2>
+    <a class="inbox-link" href="https://web3forms.com/dashboard" target="_blank" rel="noopener">&#9993; Open Web3Forms Inbox</a>
+  </div>
+
+  <div class="aanvragen-cards">
+    <div class="aanvr-card">
+      <h4>Offerteaanvragen (wizard)</h4>
+      <p>Aanvragen via het offerte-formulier op de website. Bevestigingsmail wordt automatisch naar de klant gestuurd.</p>
+      <p style="margin-top:8px"><strong>Ontvangst:</strong> info@yalcininterieur.nl</p>
+    </div>
+    <div class="aanvr-card">
+      <h4>Webshop offertes</h4>
+      <p>Offertes aangevraagd vanuit de webshop winkelwagen. Inclusief productlijst en offerte-PDF als bijlage.</p>
+      <p style="margin-top:8px"><strong>Ontvangst:</strong> info@yalcininterieur.nl</p>
+    </div>
+  </div>
+
+  <div class="aanvragen-info" style="margin-top:20px">
+    <h3>Hoe werkt het?</h3>
+    <p>Alle offerteaanvragen en contactformulieren worden verwerkt via Web3Forms en direct naar <strong>info@yalcininterieur.nl</strong> gestuurd.</p>
+    <ul>
+      <li>Log in op <a href="https://web3forms.com/dashboard" target="_blank" rel="noopener">web3forms.com/dashboard</a> om alle aanvragen te bekijken</li>
+      <li>Klanten ontvangen automatisch een bevestigingsmail in Yalcin huisstijl</li>
+      <li>Webshop-offertes bevatten een PDF met productoverzicht</li>
+      <li>Alle aanvragen komen ook binnen op info@yalcininterieur.nl</li>
+    </ul>
+  </div>
+</div>
+</div><!-- /tab-aanvragen -->
 
 <div class="modal-bg hidden" id="modalBg">
   <div class="modal" id="modal"></div>
@@ -773,6 +861,22 @@
 
   init();
 })();
+
+// Tab switching
+document.querySelectorAll('.admin-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.admin-tab').forEach(function(t) { t.classList.remove('on'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('on'); });
+    tab.classList.add('on');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('on');
+  });
+});
+
+// Logout
+document.getElementById('logoutBtn').addEventListener('click', function() {
+  try { sessionStorage.removeItem('yalcin_admin_ok'); } catch(e) {}
+  location.reload();
+});
 </script>
 </body>
 </html>
