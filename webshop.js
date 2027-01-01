@@ -518,6 +518,12 @@ function submitOfferte(e) {
     naam: naam,
     email: email,
     telefoon: telefoon,
+    offerteNr: offerteNr,
+    opmerking: opmerking || '',
+    producten: cart.map(function (item) {
+      return { title: item.title, qty: item.qty, prijs: formatPrice(item.price * item.qty) };
+    }),
+    totaal: formatPrice(subtotal),
     notificationHtml: notifHtml,
     autoresponseHtml: buildWebshopAutoresponse(naam, email, telefoon, opmerking, offerteNr, subtotal),
     autoresponseSubject: 'Uw offerte ' + offerteNr + ' bij Yalcin Woninginrichting'

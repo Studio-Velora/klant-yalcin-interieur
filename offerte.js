@@ -421,6 +421,9 @@
       email: data.email,
       telefoon: data.telefoon,
       plaats: data.plaats,
+      diensten: data.diensten,
+      details: data.details,
+      opmerking: data.opmerking,
       notificationHtml: buildNotificationHtml(data),
       autoresponseHtml: buildAutoresponse(data),
       autoresponseSubject: "Uw offerteaanvraag bij Yalcin Woninginrichting"
