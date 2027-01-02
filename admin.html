@@ -1155,30 +1155,32 @@ async function deleteAanvraag(id) {
   if (!confirm('Weet je zeker dat je deze aanvraag wilt verwijderen?')) return;
   try {
     const r = await fetch('/api/aanvraag-delete', {
-      method: 'DELETE',
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id })
     });
-    if (!r.ok) throw new Error();
+    const j = await r.json();
+    if (!r.ok || !j.success) throw new Error(j.error || 'Mislukt');
     aanvragenData = aanvragenData.filter(a => a.id !== id);
     document.getElementById('aanvrDetail').style.display = 'none';
     renderAanvragen();
-  } catch (e) { alert('Verwijderen mislukt.'); }
+  } catch (e) { alert('Verwijderen mislukt: ' + e.message); }
 }
 
 async function deleteAllAanvragen() {
   if (!confirm('Alle aanvragen verwijderen? Dit kan niet ongedaan worden.')) return;
   try {
     const r = await fetch('/api/aanvraag-delete', {
-      method: 'DELETE',
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ all: true })
     });
-    if (!r.ok) throw new Error();
+    const j = await r.json();
+    if (!r.ok || !j.success) throw new Error(j.error || 'Mislukt');
     aanvragenData = [];
     document.getElementById('aanvrDetail').style.display = 'none';
     renderAanvragen();
-  } catch (e) { alert('Verwijderen mislukt.'); }
+  } catch (e) { alert('Verwijderen mislukt: ' + e.message); }
 }
 
 document.getElementById('deleteAllAanvr').addEventListener('click', deleteAllAanvragen);
